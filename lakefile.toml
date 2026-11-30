@@ -1,0 +1,32 @@
+name = "LTrominoOrthoconvexMain"
+version = "0.1.0"
+defaultTargets = ["LTrominoOrthoconvexSeam", "LTrominoOrthoconvexDecide", "LTrominoOrthoconvexMain", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "LTrominoOrthoconvexWitness"
+
+[[lean_lib]]
+name = "LTrominoOrthoconvexSeam"
+
+[[lean_lib]]
+name = "LTrominoOrthoconvexDecide"
+
+[[lean_lib]]
+name = "LTrominoOrthoconvexMain"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

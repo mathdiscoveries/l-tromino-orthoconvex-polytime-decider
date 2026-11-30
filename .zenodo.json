@@ -1,0 +1,30 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "A polynomial-time decider and tiling constructor for L-tromino tilings of defect-free orthogonally convex regions",
+  "description": "Deciding whether a finite defect-free orthogonally convex grid region can be tiled by L-trominoes in all four orientations is in P, answering Open Problem 2 of Akagi, Gaona, Mendoza, Saikia and Villagra. An explicit decider, solveCellsCost, takes the n cells of such a region, decides tileability, returns a checked tiling when one exists and halts within 2^3952(n+1)^3 counted steps. The proof of this theorem is checked end to end in the Lean 4 kernel. It combines an 8-column seam-removal reduction, certified by a finite closure of boundary profiles (80 forward and 253 reverse 12-row cap frontiers, 1718 middle pairs and 434654 terminal checks), with disjoint collar surgery and a block-ordered sweep whose frontier stays bounded. Exact-cover search and that sweep agree on all 29816 nonempty translation classes of such regions fitting in a 5 x 5 box. Its galactic constant makes the result theoretical. No human mathematician has yet refereed the proof. Designated companion page: https://mathdiscoveries.org/results/l-tromino-orthoconvex-polytime-decider.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "combinatorics",
+    "L-tromino tilings",
+    "orthogonally convex polyominoes"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/l-tromino-orthoconvex-polytime-decider",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "The credited author built and directed the AI research agents that generated and checked this formalization. No human mathematician has yet refereed the proof."
+}
