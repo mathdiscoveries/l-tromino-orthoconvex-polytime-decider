@@ -53,14 +53,6 @@ sources:
     location: "https://math.depaul.edu/~mash/TileRec3b.pdf"
     relationship: independently-proves
     note: "Mathematics Magazine 77(1) (2004), 46-55; full text read from the author-hosted copy. The Dog-eared Rectangle Theorem gives constructive L-tromino decision and tiling for rectangles with a single corner cell removed, which remain defect-free orthogonally convex and are special cases of Theorem 1; interior missing squares lie outside Theorem 1."
-  - title: "Pavage d'un escalier par des L-triominos"
-    authors:
-      - "Fathi Drissi"
-    id: "https://partage.apmeplorraine.fr/petitVert/PV155.pdf"
-    type: paper
-    location: "https://partage.apmeplorraine.fr/petitVert/PV155.pdf"
-    relationship: independently-proves
-    note: "Le Petit Vert 155 (Sept. 2023), 35-39; full text read. Gives constructive L-tromino decision and tilings for ordinary staircases S(n) (n = 0, 2, 3, 5 mod 6, n not in {3, 5}), which are defect-free orthogonally convex special cases of Theorem 1."
   - title: "Tiling Deficient Staircase Regions with L-trominoes"
     authors:
       - "Thierry Meyrath"
@@ -68,7 +60,7 @@ sources:
     type: paper
     location: "https://orbilu.uni.lu/handle/10993/60182"
     relationship: independently-proves
-    note: "Mathematics Magazine 98(5) (2025), 412-424; full text read from the University of Luxembourg ORBilu postprint. Proposition 2 treats ordinary staircases (crediting Drissi); the single-cell-deficient staircase results overlap Theorem 1 on decision and construction for those residual staircases that remain defect-free orthogonally convex (for example removing the top corner cell)."
+    note: "Mathematics Magazine 98(5) (2025), 412-424; full text read from the University of Luxembourg ORBilu postprint. Proposition 2 gives constructive L-tromino decision and tilings for ordinary staircases S(n) (n = 0, 2, 3, 5 mod 6, n not in {3, 5}), crediting Fathi Drissi, 'Pavage d'un escalier par des L-triominos', Le Petit Vert 155 (Sept. 2023), 35-39 (https://partage.apmeplorraine.fr/petitVert/PV155.pdf; full text read, no DOI/arXiv/Zbl record). Meyrath's single-cell-deficient staircase results also overlap Theorem 1 on decision and construction for those residual staircases that remain defect-free orthogonally convex (for example removing the top corner cell)."
 
 related_formalizations: []
 
