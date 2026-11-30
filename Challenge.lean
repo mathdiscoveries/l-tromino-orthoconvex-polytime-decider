@@ -20,14 +20,10 @@ public import Mathlib.Order.Lattice.Nat
 
 Statement-first specification of the companion paper's headline theorem
 resolving Open Problem 2 of Akagi, Gaona, Mendoza, Saikia, and Villagra
-(arXiv:1710.04640v4, p. 21). The companion paper states the affirmative
-result as follows:
-
-"Let R be a finite edge-connected set of n square-grid cells. Every row and
-every column meets R in an interval or the empty set. No cells of R are marked
-as defects. It is possible to decide in polynomial time in n whether the four
-orientations of an L-tromino tile R, and to recover a tiling on a positive
-instance."
+(arXiv:1710.04640v4, p. 21). Theorem 1 of the companion preprint proves that,
+given a duplicate-free list of cells of a defect-free orthogonally convex
+region, `solveCellsCost` decides tileability in at most `2^3952 (n + 1)^3`
+counted steps and returns a tiling on every positive instance.
 
 This wrapper target (`LTrominoOrthoconvexMain`) provides the coordinate-free
 interface over `LTrominoOrthoconvexDecide`: it accepts ANY finite orthogonally

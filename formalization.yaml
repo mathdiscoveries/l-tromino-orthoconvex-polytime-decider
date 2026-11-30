@@ -43,7 +43,7 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/cs/0606059"
     relationship: independently-proves
-    note: "Full text of arXiv:cs/0606059v2 read. Section 2 (Theorem 1) restates and constructively proves the ordinary rectangle theorem of I-Ping Chu and Richard Johnsonbaugh, 'Tiling Boards with Trominoes', J. Recreational Math. 18 (1985-86), 188-193 (original journal issue unread). Theorem 3 gives constructive tilings for corner-domino-deficient rectangles, which remain defect-free orthogonally convex and are special cases of Theorem 1; counting and hole-creating domino removals lie outside Theorem 1."
+    note: "Full text of arXiv:cs/0606059v2 read. Aanjaneya states the ordinary rectangle theorem as Theorem 1 in §1 (p. 1) and gives a constructive proof in §2 (p. 3). The result is due to I-Ping Chu and Richard Johnsonbaugh, 'Tiling Boards with Trominoes', J. Recreational Math. 18 (1985-86), 188-193 (original journal issue unread). Theorem 3 gives constructive tilings for corner-domino-deficient rectangles, which remain defect-free orthogonally convex and are special cases of Theorem 1; counting and hole-creating domino removals lie outside Theorem 1."
   - title: "Tiling Deficient Rectangles with Trominoes"
     authors:
       - "J. Marshall Ash"
