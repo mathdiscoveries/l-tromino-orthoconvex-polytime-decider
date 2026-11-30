@@ -18,8 +18,10 @@ public import Mathlib.Order.Lattice.Nat
 /-!
 # Polynomial-time L-tromino tiling decider for orthogonally convex regions
 
-Statement-first specification of the headline theorem resolving Open Problem 2
-of Akagi, Gaona, Mendoza, Saikia, and Villagra (arXiv:1710.04640v4):
+Statement-first specification of the companion paper's headline theorem
+resolving Open Problem 2 of Akagi, Gaona, Mendoza, Saikia, and Villagra
+(arXiv:1710.04640v4, p. 21). The companion paper states the affirmative
+result as follows:
 
 "Let R be a finite edge-connected set of n square-grid cells. Every row and
 every column meets R in an interval or the empty set. No cells of R are marked
