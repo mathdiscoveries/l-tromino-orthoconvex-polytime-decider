@@ -13,6 +13,13 @@ Lean 4 + Mathlib formalization packaged for the Palomar Registry. The comparison
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **Javier T. Akagi, Carlos F. Gaona, Fabricio Mendoza, Manjil P. Saikia, and Marcos Villagra**, *"Hard and Easy Instances of L-Tromino Tilings"* (`https://arxiv.org/abs/1710.04640`) — Full text of arXiv:1710.04640v4 read. Section 6 (Open Problem 2, p. 21) poses the general defect-free orthogonally convex complexity question resolved here; Theorem 3 and Corollary 4 give polynomial-time L-tromino decision and construction on defect-free...
+- **Mridul Aanjaneya**, *"Tromino Tilings of Domino Deficient Rectangles"* (`https://arxiv.org/abs/cs/0606059`) — Full text of arXiv:cs/0606059v2 read. Aanjaneya states the ordinary rectangle theorem as Theorem 1 in §1 (p. 1) and gives a constructive proof in §2 (p. 3). The result is due to I-Ping Chu and Richard Johnsonbaugh, 'Tiling Boards with Trominoes', J....
+- **J. Marshall Ash and Solomon W. Golomb**, *"Tiling Deficient Rectangles with Trominoes"* (`https://doi.org/10.1080/0025570X.2004.11953226`) — Mathematics Magazine 77(1) (2004), 46-55; full text read from the author-hosted copy. The Dog-eared Rectangle Theorem gives constructive L-tromino decision and tiling for rectangles (sides >= 2) with a single corner cell removed, which remain defect-free...
+- **Thierry Meyrath**, *"Tiling Deficient Staircase Regions with L-trominoes"* (`https://doi.org/10.1080/0025570X.2025.2565116`) — Mathematics Magazine 98(5) (2025), 412-424; full text read from the University of Luxembourg ORBilu postprint. Proposition 2 gives constructive L-tromino decision and tilings for ordinary staircases S(n) (n = 0, 2, 3, 5 mod 6, n not in {3, 5}), crediting...
+
 ## Provenance and Review Status
 
 Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline.
