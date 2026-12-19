@@ -6,7 +6,7 @@
     }
   ],
   "title": "A polynomial-time decider and tiling constructor for L-tromino tilings of defect-free orthogonally convex regions",
-  "description": "Deciding whether a finite defect-free orthogonally convex grid region can be tiled by L-trominoes in all four orientations is in P, answering Open Problem 2 of Akagi, Gaona, Mendoza, Saikia and Villagra. An explicit decider, solveCellsCost, takes the n cells of such a region, decides tileability, returns a checked tiling when one exists and halts within 2^3952(n+1)^3 counted steps. This theorem covers 1 of 1 main results and 1 of 1 abstract claims, checked end to end in the Lean 4 kernel; of the paper's 2 proved claims, Proposition 4 has a written proof. The proof combines an 8-column seam-removal reduction, certified by a finite closure (80 forward and 253 reverse 12-row cap frontiers, 1718 middle pairs, 434654 terminal checks), with disjoint collar surgery and a bounded-frontier sweep. Exact-cover search and this sweep agree on all 29816 nonempty translation classes of such regions in a 5 x 5 box. Its galactic constant makes the result theoretical. No human mathematician has yet refereed the proof. Designated companion page: https://mathdiscoveries.org/results/l-tromino-orthoconvex-polytime-decider",
+  "description": "Deciding whether a finite defect-free orthogonally convex grid region can be tiled by L-trominoes in all four orientations is in P, answering Open Problem 2 of Akagi, Gaona, Mendoza, Saikia and Villagra. An explicit decider, solveCellsCost, takes the n cells of such a region, decides tileability, returns a checked tiling when one exists and halts within 2^3952(n+1)^3 counted steps. This single compared theorem covers 1 of 1 main results and 1 of 1 abstract claims in the Lean 4 kernel (Solution.lean and the audited library use zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the 1 intentional Palomar Comparator sorry placeholder); of the paper's 2 proved claims, Proposition 4 has a written proof. The shipped Lean seam-removal proof verifies a finite closure of 3,345 ranked difference-pair entries in LTrominoOrthoconvexSeam/Closure.lean (the companion paper separately reports 80 forward and 253 reverse 12-row cap frontiers, 1,718 middle pairs, 434,654 terminal checks, and a 29,816-class 5 x 5 box sweep outside this standalone Lean package). Its galactic constant makes the result theoretical. No human mathematician has yet refereed the proof. Designated companion page: https://mathdiscoveries.org/results/l-tromino-orthoconvex-polytime-decider",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -20,11 +20,6 @@
     "orthogonally convex polyominoes"
   ],
   "related_identifiers": [
-    {
-      "identifier": "https://doi.org/10.5281/zenodo.24692813",
-      "relation": "isSupplementTo",
-      "resource_type": "publication-preprint"
-    },
     {
       "identifier": "https://mathdiscoveries.org/results/l-tromino-orthoconvex-polytime-decider",
       "relation": "isSupplementTo",
@@ -49,7 +44,27 @@
       "identifier": "https://doi.org/10.1080/0025570X.2025.2565116",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-030-10564-8_7",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00454-001-0047-6",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0003039",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2312.06698",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
-  "notes": "The credited author built and directed the AI research agents that generated and checked this formalization. The comparison covers 1 of 1 main results and 1 of 1 abstract claims (Theorem 1); of the paper's 2 proved claims, Proposition 4 has a written proof outside Lean. No human mathematician has yet refereed the proof."
+  "notes": "Generated and checked by AI systems. The comparison covers 1 of 1 main results and 1 of 1 abstract claims (Theorem 1); of the paper's 2 proved claims, Proposition 4 has a written proof outside Lean. No human mathematician has yet refereed the proof."
 }

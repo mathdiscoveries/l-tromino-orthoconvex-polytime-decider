@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "l_tromino_tilings_of_young_diagrams",
+  "name": "LTrominoOrthoconvexMain",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

@@ -465,8 +465,15 @@ def buildRowsC (c0 : ℤ) (L : List Cell) : ℤ → ℕ → Shape × ℕ
     let rest := buildRowsC c0 L (r + 1) k
     (row.1 :: rest.1, row.2 + rest.2 + 1)
 
-/-- Complete computable polynomial-time decider and witness-recovery procedure
-from an arbitrary explicit list of grid cells `L`, returning `(witness?, steps)`. -/
+/-- Computable polynomial-time decider and witness-recovery procedure
+returning `(witness?, steps)`. Under the input promise that `L : List Cell` is
+a duplicate-free list whose cell set `R = L.toFinset` at arbitrary integer
+coordinates is orthogonally convex (including the empty-set convention `R = ∅`,
+for which `solveCellsCost [] = (some [], 1)`), `orthoconvex_polytime_decider`
+guarantees exact L-tromino tileability decision, valid tiling witness recovery
+(`ExactCover` and `IsTiling`), and the cubic counted-step bound
+`≤ 2 ^ 3952 * (R.card + 1) ^ 3`. Inputs outside this promise are not guaranteed
+to be decided faithfully. -/
 def solveCellsCost : List Cell → Option Witness × ℕ
   | [] => (some [], 1)
   | p :: ps =>
@@ -486,14 +493,15 @@ def solveCellsCost : List Cell → Option Witness × ℕ
 
 /-! ## Headline theorem -/
 
-/-- **Main Theorem** (`orthoconvex-proof.md`, opening claim):
+/-- **Main Theorem** (Theorem 1 of the companion preprint):
 For every finite edge-connected row- and column-convex set `R = L.toFinset`
 of `n = R.card` square-grid cells (and also `R = ∅`), given as any
 duplicate-free list `L : List Cell` at arbitrary grid coordinates, the explicit
 computable algorithm `solveCellsCost L` decides whether the four orientations
 of an L-tromino tile `R`, recovers a valid tiling witness (`ExactCover` and
 `IsTiling`) on every positive instance, and finishes in at most
-`2 ^ 3952 * (n + 1) ^ 3` word-RAM steps. -/
+`2 ^ 3952 * (n + 1) ^ 3` counted algorithmic steps (measured by the explicitly
+instrumented recursive-step counter returned in `(solveCellsCost L).2`). -/
 theorem orthoconvex_polytime_decider (L : List Cell)
     (hnodup : L.Nodup) (horth : Orthoconvex L.toFinset) :
     ((solveCellsCost L).1.isSome = true ↔ Tileable L.toFinset) ∧

@@ -18,22 +18,18 @@ public import Mathlib.Order.Lattice.Nat
 /-!
 # Polynomial-time L-tromino tiling decider for orthogonally convex regions
 
-Statement-first specification of the headline theorem of
-`pods/l-tromino-tilings-of-young-diagrams/theoretician-x/orthoconvex-proof.md`
-(lab commit `67f1bf6f`):
+Statement-first specification of the companion paper's headline theorem
+resolving Open Problem 2 of Akagi, Gaona, Mendoza, Saikia, and Villagra
+(arXiv:1710.04640v4, p. 21). Theorem 1 of the companion preprint proves that,
+given a duplicate-free list of cells of a defect-free orthogonally convex
+region, `solveCellsCost` decides tileability in at most `2^3952 (n + 1)^3`
+counted steps and returns a tiling on every positive instance.
 
-"Let R be a finite edge-connected set of n square-grid cells. Every row and
-every column meets R in an interval or the empty set. No cells of R are marked
-as defects. It is possible to decide in polynomial time in n whether the four
-orientations of an L-tromino tile R, and to recover a tiling on a positive
-instance."
-
-This wrapper target (`LTrominoOrthoconvexMain`) closes the interface gap noted
-in the blind audit of `LTrominoOrthoconvexDecide` (`0d4e1559`, Non-Blocking
-Note 1): it accepts ANY finite orthogonally convex cell set `R = L.toFinset`
-at arbitrary integer grid coordinates `(r, c) ∈ ℤ × ℤ` (presented as any
-duplicate-free list `L : List Cell`), explicitly computes and costs the
-vertical and horizontal translation into a compact 0-based row-interval `Shape`
+This wrapper target (`LTrominoOrthoconvexMain`) provides the coordinate-free
+interface over `LTrominoOrthoconvexDecide`: it accepts any finite orthogonally
+convex cell set `R = L.toFinset` at arbitrary integer grid coordinates
+`(r, c) ∈ ℤ × ℤ` (presented as any duplicate-free list `L : List Cell`,
+including `R = ∅`), explicitly computes and costs the vertical and horizontal translation into a compact 0-based row-interval `Shape`
 of length at most `n = R.card` (placing all translated coordinates inside
 `[0, n) × [0, n)`), runs the exact sweep-order decider `decideCost` proved in
 `LTrominoOrthoconvexDecide`, shifts any recovered witness back into `R`'s
@@ -468,8 +464,15 @@ def buildRowsC (c0 : ℤ) (L : List Cell) : ℤ → ℕ → Shape × ℕ
     let rest := buildRowsC c0 L (r + 1) k
     (row.1 :: rest.1, row.2 + rest.2 + 1)
 
-/-- Complete computable polynomial-time decider and witness-recovery procedure
-from an arbitrary explicit list of grid cells `L`, returning `(witness?, steps)`. -/
+/-- Computable polynomial-time decider and witness-recovery procedure
+returning `(witness?, steps)`. Under the input promise that `L : List Cell` is
+a duplicate-free list whose cell set `R = L.toFinset` at arbitrary integer
+coordinates is orthogonally convex (including the empty-set convention `R = ∅`,
+for which `solveCellsCost [] = (some [], 1)`), `orthoconvex_polytime_decider`
+guarantees exact L-tromino tileability decision, valid tiling witness recovery
+(`ExactCover` and `IsTiling`), and the cubic counted-step bound
+`≤ 2 ^ 3952 * (R.card + 1) ^ 3`. Inputs outside this promise are not guaranteed
+to be decided faithfully. -/
 def solveCellsCost : List Cell → Option Witness × ℕ
   | [] => (some [], 1)
   | p :: ps =>

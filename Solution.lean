@@ -12,5 +12,5 @@ public import LTrominoOrthoconvexMain
 
 Re-exports the proved theorems of `LTrominoOrthoconvexMain` matching `Challenge.lean`
 (`comparator.json`). Zero `sorry`, zero `native_decide`, standard axioms only.
-AI research agents built and directed by Tyler B. Hughes.
+AI systems built and directed by Tyler B. Hughes.
 -/

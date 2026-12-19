@@ -11,8 +11,8 @@ public import Mathlib.Data.Int.Interval
 public import Mathlib.Data.List.Nodup
 
 /-!
-Non-vacuity witness and complete affirmative/negative definition tests for
-`LTrominoOrthoconvexMain.Spec`, including kernel-checked evaluations of
+Hypothesis-satisfiability witness and complete affirmative/negative definition tests for
+`Challenge.lean` (`LTrominoOrthoconvexMain`), including kernel-checked evaluations of
 `solveCellsCost` on negative-coordinate orthoconvex inputs.
 -/
 
@@ -75,7 +75,7 @@ theorem negL_orthoconvex : Orthoconvex negL.toFinset :=
   Or.inr ⟨rowConvex_of_check _ (by decide +kernel), colConvex_of_check _ (by decide +kernel),
     edgeConnected_of_center _ (-5, -3) (by decide +kernel) (by decide +kernel)⟩
 
-/-- Kernel-bound non-vacuity witness for `orthoconvex_polytime_decider` on a
+/-- Kernel-bound hypothesis-satisfiability witness for `orthoconvex_polytime_decider` on a
 nontrivial negative-coordinate L-tromino. -/
 theorem orthoconvex_polytime_decider_nonvacuous :
     ∃ (L : List Cell) (_ : L.Nodup) (_ : Orthoconvex L.toFinset), True :=

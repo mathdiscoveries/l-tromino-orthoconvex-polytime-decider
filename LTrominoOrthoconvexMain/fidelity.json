@@ -1,0 +1,1049 @@
+{
+  "schema_version": 2,
+  "target": "LTrominoOrthoconvexMain",
+  "sources_sha256": "f6a90fde932c09ee3779cbc6fc5d9295054f7e3b31a408d5fe86a93a2c70b1cb",
+  "claims": [
+    {
+      "claim_id": "C1-decide-and-recover",
+      "is_main": true,
+      "lean_theorem": "LTrominoOrthoconvexMain.orthoconvex_polytime_decider",
+      "informal_statement": "For every finite edge-connected, row- and column-convex union of n cells with no defects, the algorithm returns a tiling by L-trominoes if one exists and reports untileable otherwise. [Theorem context: **Theorem 1** (companion preprint): There is an explicit computable function `solveCellsCost` taking a duplicate-free list `L` of integer grid cells whose cell set `R = L.toFinset` of size `n = R.card` is orthogonally convex (including `R = ∅`, with empty tiling witness) and returning `(o, t)` such that `o` is non-empty if and only if `R` is tileable by L-trominoes in all four orientations, every returned witness `w` is an `ExactCover` and geometric `IsTiling` of `R`, and `t <= 2^3952 * (n + 1)^3` counted steps.]",
+      "lean_statement_sha256": "64bd9389443408f07e7e450e1b45f509ec3eba611c69a927b4aa06973109bd8b",
+      "nonvacuous_witness": "LTrominoOrthoconvexMain.Sanity.orthoconvex_polytime_decider_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C2-empty-input",
+      "is_main": false,
+      "lean_theorem": "LTrominoOrthoconvexMain.orthoconvex_polytime_decider",
+      "informal_statement": "It also handles the empty input by convention with an empty tiling. [Theorem context: **Theorem 1** (companion preprint): There is an explicit computable function `solveCellsCost` taking a duplicate-free list `L` of integer grid cells whose cell set `R = L.toFinset` of size `n = R.card` is orthogonally convex (including `R = ∅`, with empty tiling witness) and returning `(o, t)` such that `o` is non-empty if and only if `R` is tileable by L-trominoes in all four orientations, every returned witness `w` is an `ExactCover` and geometric `IsTiling` of `R`, and `t <= 2^3952 * (n + 1)^3` counted steps.]",
+      "lean_statement_sha256": "64bd9389443408f07e7e450e1b45f509ec3eba611c69a927b4aa06973109bd8b",
+      "nonvacuous_witness": "LTrominoOrthoconvexMain.Sanity.orthoconvex_polytime_decider_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C3-polynomial-bound",
+      "is_main": false,
+      "lean_theorem": "LTrominoOrthoconvexMain.orthoconvex_polytime_decider",
+      "informal_statement": "For any duplicate-free list L of integer grid cells whose cell set R = L.toFinset of size n = R.card is orthogonally convex (including R = ∅), the explicitly instrumented recursive-step counter (solveCellsCost L).2 satisfies (solveCellsCost L).2 <= 2^3952 * (n + 1)^3 across all four phases (boundsAccC on original coordinates, buildRowsC/rowSpanAccC scanning original coordinates to build translated row intervals, decideCost on translated coordinates in [-13, n + 13], and shiftWitnessC/shiftTileC shifting recovered witnesses back to original coordinates); interpreting this counted-step bound as O((n + 1)^3) word operations assumes unit-cost word arithmetic on O(log n)-bit translated coordinates, indices, and counters inside decideCost and unit-cost coordinate words for the original-coordinate input scan, row construction, and witness back-translation (bit-level cost additionally scales with the bit length of the original input coordinates). [Theorem context: **Theorem 1** (companion preprint): There is an explicit computable function `solveCellsCost` taking a duplicate-free list `L` of integer grid cells whose cell set `R = L.toFinset` of size `n = R.card` is orthogonally convex (including `R = ∅`, with empty tiling witness) and returning `(o, t)` such that `o` is non-empty if and only if `R` is tileable by L-trominoes in all four orientations, every returned witness `w` is an `ExactCover` and geometric `IsTiling` of `R`, and `t <= 2^3952 * (n + 1)^3` counted steps.]",
+      "lean_statement_sha256": "64bd9389443408f07e7e450e1b45f509ec3eba611c69a927b4aa06973109bd8b",
+      "nonvacuous_witness": "LTrominoOrthoconvexMain.Sanity.orthoconvex_polytime_decider_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "junk_value_api",
+      "declaration": "LTrominoOrthoconvexMain.IsTiling",
+      "justification": "Finite-set supremum of id is union with empty-set bottom. The empty family has exactly the required empty union.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LTrominoOrthoconvexMain.blockLabel",
+      "justification": "Both integer quotients have positive divisor 8 and use floor division, including for negative numerators. The second numerator takes the minimum before division.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LTrominoOrthoconvexMain.cellsFromC",
+      "justification": "Static regex false positive. The endpoints and u − l are integers. The separate toNat converts the inclusive length to zero for a reversed interval and to its exact length otherwise.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LTrominoOrthoconvexMain.collarRowC",
+      "justification": "Static regex false positive. The integer x − 4 may be negative. The two inequalities test inclusion of the full collar from x − 4 through x + 3.",
+      "blocking": false
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "LTrominoOrthoconvexMain.deletedC",
+      "justification": "Euclidean integer remainder by 8 is zero precisely at integer multiples of 8, including negative multiples. Both signs use the same seam test.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LTrominoOrthoconvexMain.deletedC",
+      "justification": "Static regex false positive. The starting row r − 13 is signed integer subtraction. The 26-row window ends at r + 12 and a negative queried row fails its collar test.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LTrominoOrthoconvexMain.rowEndsC",
+      "justification": "The guard 0 ≤ r precedes Int.toNat. Negative rows, missing slots and out-of-range lookups give the empty interval (0,−1), which cannot pass membership or contain the collar.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LTrominoOrthoconvexMain.rowSpanAccC",
+      "justification": "Static regex false positive. Both operands in p.2 − c0 are integers. On wrapper inputs c0 is the minimum column, so this is the exact translated coordinate.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LTrominoOrthoconvexMain.solveCellsCost",
+      "justification": "The empty branch bypasses the conversion. For nonempty inputs the inclusive span of the extrema is positive. Connectivity bounds the span by n, equal to b.2 on the promise, so the height minimum is exact.",
+      "blocking": false
+    }
+  ],
+  "external_hypotheses": [],
+  "open_problems": [],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "tcs",
+  "domain_model_checks": [
+    {
+      "decl": "LTrominoOrthoconvexMain.Cell",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, explicit unit-grid region",
+      "restrictions": [
+        "Each cell is indexed by an ordered pair of unbounded integers, row first and column second."
+      ],
+      "restriction_excerpts": [
+        "/-- A square-grid cell `(row, column)`. -/\nabbrev Cell := ℤ × ℤ"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 60-61. Negative coordinates and arbitrary translations are representable."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.Witness",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P2–P3, positive certificate",
+      "restrictions": [
+        "Both levels are ordinary finite lists. The type alone allows repeated cells, repeated tiles and arbitrary tile lengths."
+      ],
+      "restriction_excerpts": [
+        "/-- A positive witness: a list of tiles, each a list of three cells. -/\nabbrev Witness := List (List Cell)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 63-64. LegalTile and ExactCover enforce the certificate conditions at lines 70–78."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.corners",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P2–P3, unit square of cell centers",
+      "restrictions": [
+        "The anchor is the corner with the smaller row and column indices."
+      ],
+      "restriction_excerpts": [
+        "/-- The four cells of the 2-by-2 square anchored at `(row, col)`. -/\ndef corners (row col : ℤ) : Finset Cell :=\n  ({row, row + 1} : Finset ℤ) ×ˢ ({col, col + 1} : Finset ℤ)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 66-68. The Cartesian product has four distinct cells for every integer anchor."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.LegalTile",
+      "discipline": "tcs",
+      "canonical_reference": "Akagi et al., Definition 1 as described in the informal source document P1; P2–P3 verifier",
+      "restrictions": [
+        "The list encoding requires length three and three distinct cells; it permits all orders of the same placement."
+      ],
+      "restriction_excerpts": [
+        "def LegalTile (tile : List Cell) : Prop :=\n  tile.length = 3 ∧ tile.toFinset.card = 3 ∧\n    ∃ row col : ℤ, tile.toFinset ⊆ corners row col"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 70-73. Three distinct members of a four-element square omit exactly one corner, so all four orientations occur."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.ExactCover",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1–P3, exact coverage of unmarked cells",
+      "restrictions": [
+        "The certificate is a list of lists. Occurrence counts include multiplicities before any conversion of the witness to sets."
+      ],
+      "restriction_excerpts": [
+        "def ExactCover (region : Finset Cell) (tiles : Witness) : Prop :=\n  (∀ tile ∈ tiles, LegalTile tile) ∧\n    ∀ cell : Cell, tiles.flatten.count cell = if cell ∈ region then 1 else 0"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 75-78. Universal quantification also forces zero occurrences off-region. The input region is precisely the set to cover."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.IsL",
+      "discipline": "tcs",
+      "canonical_reference": "Akagi et al., Definition 1 as described in the informal source document P1",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 80-82. Erasing any one of four corners generates exactly the four unrestricted orientations at every integer translate."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.IsTiling",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1–P3, geometric exact cover",
+      "restrictions": [
+        "A finite set of placements represents the family. Its union is a finite supremum whose empty value is the empty cell set."
+      ],
+      "restriction_excerpts": [
+        "def IsTiling (R : Finset Cell) (τ : Finset (Finset Cell)) : Prop :=\n  (∀ P ∈ τ, IsL P) ∧ (τ : Set (Finset Cell)).PairwiseDisjoint id ∧ τ.sup id = R"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 84-86. Disjointness and union impose ordinary exact coverage. List multiplicities are checked separately at lines 75–78 and 501–503."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.Tileable",
+      "discipline": "tcs",
+      "canonical_reference": "Akagi et al., §6 problem 2 as stated in the informal source document P1",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 88-89. Existence ranges over geometric tilings. There is no seam, ordering, or algorithmic restriction on the placements."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.RowConvex",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, occupied row intervals",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 91-93. Every intervening integer column must occur when both endpoints occur in that row. A row may be empty or a singleton."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.ColConvex",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, occupied column intervals",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 95-97. The interval condition ranges over all integer rows between occupied endpoints in each column."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.GridAdj",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, shared-edge connectivity",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 99-102. Equality in one coordinate and signed unit displacement in the other characterize exactly shared edges."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.EdgeConnected",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, connected interior of a grid region",
+      "restrictions": [
+        "Graph connectivity requires a nonempty vertex set. Paths stay in the induced region."
+      ],
+      "restriction_excerpts": [
+        "/-- The grid graph induced on `R` is connected (in particular `R` is nonempty). -/\ndef EdgeConnected (R : Finset Cell) : Prop :=\n  ((SimpleGraph.fromRel GridAdj).induce (R : Set Cell)).Connected"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 104-106. Shared-edge paths model connected interior as explained in P1. Orthoconvex treats the empty region separately."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.Orthoconvex",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1 geometry and P2–P3 empty input convention",
+      "restrictions": [
+        "The region is a finite cell set. For nonempty inputs the definition requires shared-edge connectivity together with both interval conditions.",
+        "It admits the empty region by a separate disjunct."
+      ],
+      "restriction_excerpts": [
+        "/-- Finite edge-connected row- and column-convex cell set (admitting `R = ∅` as well). -/\ndef Orthoconvex (R : Finset Cell) : Prop :=\n  R = ∅ ∨ (RowConvex R ∧ ColConvex R ∧ EdgeConnected R)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 108-110. P1 explains why adjacent occupied slices overlap across each cut of a connected region, giving the closed-cell interpretation."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.RowInterval",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, inclusive integer endpoints",
+      "restrictions": [
+        "A pair stores inclusive left and right endpoints without an ordering proof. A reversed pair represents an empty interval when tested or enumerated."
+      ],
+      "restriction_excerpts": [
+        "/-- A closed row interval `(left, right)`. -/\nabbrev RowInterval : Type := ℤ × ℤ",
+        "(decide (e.1.1 ≤ p.2 ∧ p.2 ≤ e.1.2), e.2 + 1)",
+        "let a := rowCellsC (i : ℤ) l (u - l + 1).toNat r.1"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 114-115. The inclusive length is computed in integers before conversion to a natural."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.Shape",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1–P3, row interval interface",
+      "restrictions": [
+        "Rows have zero-based list indices and one optional interval per slot; none denotes an empty row.",
+        "The plain list and endpoint-pair types carry no proofs of endpoint order, connectedness or column convexity."
+      ],
+      "restriction_excerpts": [
+        "/-- A closed row interval `(left, right)`. -/\nabbrev RowInterval : Type := ℤ × ℤ\n\n/-- A 0-based list of row intervals (`none` is an empty row). -/\nabbrev Shape : Type := List (Option RowInterval)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 117-118. The bare list type enforces neither connectedness nor convexity down columns, and permits reversed endpoints in occupied slots."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.blockLabel",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, compact row-interval core, block ordering",
+      "restrictions": [
+        "The sweep uses the displayed endpoint adjustments by three and Euclidean integer division by eight, rounding toward minus infinity."
+      ],
+      "restriction_excerpts": [
+        "def blockLabel (e : ℤ × ℤ) (c : ℤ) : ℤ :=\n  max ((e.1 + 3) / 8) (min c (e.2 - 3) / 8)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 120-122. The minimum in the second numerator precedes division. The divisor is positive; there is no zero-divisor case."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.LexLe",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, lexicographic order on integer triples",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 124-126. The first differing coordinate decides strict order; equality of all three is accepted."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.lsAt",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1 and P2–P3, four orientations; Challenge.lean, placement enumeration",
+      "restrictions": [
+        "The enumeration assigns a placement to its lexicographically least cell and emits the four triples in a fixed list order."
+      ],
+      "restriction_excerpts": [
+        "/-- The four L placements whose lexicographically least cell is `(r, c)`. -/\ndef lsAt (r c : ℤ) : List (List Cell) :=\n  [[(r, c), (r, c + 1), (r + 1, c)],\n   [(r, c), (r, c + 1), (r + 1, c + 1)],\n   [(r, c), (r + 1, c), (r + 1, c + 1)],\n   [(r, c), (r + 1, c - 1), (r + 1, c)]]"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 128-133. The fourth triple extends one column left in the next row. Anchoring at the least cell still generates it."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.nthC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, counted list lookup",
+      "restrictions": [
+        "Zero-based lookup returns none at exhaustion and charges one for each visited constructor, including the terminal one."
+      ],
+      "restriction_excerpts": [
+        "def nthC {α : Type} : List α → ℕ → Option α × ℕ\n  | [], _ => (none, 1)\n  | a :: _, 0 => (some a, 1)\n  | _ :: l, k + 1 =>\n    let r := nthC l k\n    (r.1, r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 135-141. A successful index k costs k+1. An out-of-range index costs the list length plus one."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.rowEndsC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P2–P3, empty rows; Challenge.lean, counted row lookup",
+      "restrictions": [
+        "Negative, absent and out-of-range rows use the empty-interval sentinel (0,−1); nonnegative indices use counted zero-based lookup."
+      ],
+      "restriction_excerpts": [
+        "def rowEndsC (s : Shape) (r : ℤ) : (ℤ × ℤ) × ℕ :=\n  if 0 ≤ r then\n    let e := nthC s r.toNat\n    ((match e.1 with\n      | some (some x) => x\n      | _ => (0, -1)), e.2 + 1)\n  else ((0, -1), 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 143-150. The sign guard precedes toNat. A present pair is returned as stored."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.memC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, inclusive row membership",
+      "restrictions": [
+        "The test uses inclusive bounds from counted row lookup, including its empty sentinel, and adds one to that cost."
+      ],
+      "restriction_excerpts": [
+        "| _ => (0, -1)), e.2 + 1)\n  else ((0, -1), 1)",
+        "def memC (s : Shape) (p : Cell) : Bool × ℕ :=\n  let e := rowEndsC s p.1\n  (decide (e.1.1 ≤ p.2 ∧ p.2 ≤ e.1.2), e.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 152-155. Absent and reversed intervals have no members."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.labelC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, counted block label",
+      "restrictions": [
+        "The label is computed even outside the shape using the returned row endpoints, with one unit added to lookup cost."
+      ],
+      "restriction_excerpts": [
+        "| _ => (0, -1)), e.2 + 1)\n  else ((0, -1), 1)",
+        "/-- Counted block label of cell `p` in `s`. -/\ndef labelC (s : Shape) (p : Cell) : ℤ × ℕ :=\n  let e := rowEndsC s p.1\n  (blockLabel e.1 p.2, e.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 157-160. For an absent row the sentinel gives block label zero for every column. The sweep sorts enumerated cells."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.keyLeC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, counted sweep-key comparison",
+      "restrictions": [
+        "The key orders by block label, then row, then column. It charges both label lookups and one comparison step."
+      ],
+      "restriction_excerpts": [
+        "def keyLeC (s : Shape) (p q : Cell) : Bool × ℕ :=\n  let a := labelC s p\n  let b := labelC s q\n  (decide (LexLe (a.1, p.1, p.2) (b.1, q.1, q.2)), a.2 + b.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 162-166. Ties of the complete key imply equal cells; comparison is non-strict."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.insertC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, sweep-key insertion",
+      "restrictions": [
+        "Insertion uses the sweep key and places an equal key before existing equals.",
+        "Sorted output presupposes a sorted tail. The procedure preserves the tail order and multiplicity and charges the comparisons it makes."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted ordered insertion by sweep key. -/\ndef insertC (s : Shape) (p : Cell) : List Cell → List Cell × ℕ\n  | [] => ([p], 1)\n  | q :: l =>\n    let c := keyLeC s p q\n    if c.1 then (p :: q :: l, c.2 + 1)\n    else\n      let r := insertC s p l\n      (q :: r.1, c.2 + r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 168-176. The counter includes each visited key comparison and insertion step. Existing duplicates are retained."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.sortC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, counted insertion sort",
+      "restrictions": [
+        "This is tail-first insertion sort by the sweep key. Each insertion and recursive sort contributes its cost."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted insertion sort by sweep key. -/\ndef sortC (s : Shape) : List Cell → List Cell × ℕ\n  | [] => ([], 1)\n  | p :: l =>\n    let r := sortC s l\n    let a := insertC s p r.1\n    (a.1, r.2 + a.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 178-184. It preserves multiplicity and sorts arbitrary input order. Insertion before equals makes the tail-first sort stable."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.rowCellsC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, expanded cells of a row; Challenge.lean, counted enumeration",
+      "restrictions": [
+        "Emits k consecutive cells in increasing column order before the supplied tail, with cost k+1."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted enumeration of `k` cells in row `i` starting at column `c`. -/\ndef rowCellsC (i : ℤ) : ℤ → ℕ → List Cell → List Cell × ℕ\n  | _, 0, tail => (tail, 1)\n  | c, k + 1, tail =>\n    let r := rowCellsC i (c + 1) k tail\n    ((i, c) :: r.1, r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 186-191. At k=0 it returns the tail as supplied; k specifies the enumeration length."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.cellsFromC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1–P3, interval expansion",
+      "restrictions": [
+        "Row numbering starts at a natural offset and advances through empty slots. Missing rows emit no cells; reversed inclusive intervals emit zero via Int.toNat."
+      ],
+      "restriction_excerpts": [
+        "def cellsFromC : ℕ → Shape → List Cell × ℕ\n  | _, [] => ([], 1)\n  | i, row :: s =>\n    let r := cellsFromC (i + 1) s\n    match row with\n    | some (l, u) =>\n      let a := rowCellsC (i : ℤ) l (u - l + 1).toNat r.1\n      (a.1, r.2 + a.2 + 1)\n    | none => (r.1, r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 193-202. The recursion prepends each expanded row to later rows and charges both scans. The subtraction itself is signed integer subtraction."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.cellsC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1–P3, expanded shape cells",
+      "restrictions": [
+        "Enumeration fixes the initial row at zero and forwards the cellsFromC result and cost."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted enumeration of shape cells from row index `i`. -/\ndef cellsFromC : ℕ → Shape → List Cell × ℕ\n  | _, [] => ([], 1)\n  | i, row :: s =>\n    let r := cellsFromC (i + 1) s\n    match row with\n    | some (l, u) =>\n      let a := rowCellsC (i : ℤ) l (u - l + 1).toNat r.1\n      (a.1, r.2 + a.2 + 1)\n    | none => (r.1, r.2 + 1)\n\n/-- Counted enumeration of all cells in `s`. -/\ndef cellsC (s : Shape) : List Cell × ℕ := cellsFromC 0 s"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 204-205. Cells are returned in increasing row then column order; empty slots still consume a row number."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.collarRowC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P4–P5, eight-column seam collar",
+      "restrictions": [
+        "The entire inclusive eight-column window from x−4 through x+3 must lie in this row; the test adds one to row lookup cost."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted test that row `r` holds the 8-column collar of seam `x`. -/\ndef collarRowC (s : Shape) (x r : ℤ) : Bool × ℕ :=\n  let e := rowEndsC s r\n  (decide (e.1.1 ≤ x - 4 ∧ x + 3 ≤ e.1.2), e.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 207-210. The subtraction is in ℤ. An absent row cannot pass both inequalities."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.collarRowsC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P4–P5, collar; Challenge.lean, consecutive-row test",
+      "restrictions": [
+        "Tests consecutive rows upward from r, short-circuits at the first failure, and returns true with cost one for k=0."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted test that `k` consecutive rows from `r` hold the collar of seam `x`. -/\ndef collarRowsC (s : Shape) (x : ℤ) : ℤ → ℕ → Bool × ℕ\n  | _, 0 => (true, 1)\n  | r, k + 1 =>\n    let a := collarRowC s x r\n    if a.1 then\n      let b := collarRowsC s x (r + 1) k\n      (b.1, a.2 + b.2 + 1)\n    else (false, a.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 212-220. The natural parameter is the exact requested window length. It does not impose a global height bound."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.deletedC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P4–P5, seam thinning; Challenge.lean, sweep deletion rule",
+      "restrictions": [
+        "Only horizontal edges entering a column divisible by eight are eligible.",
+        "Deletion requires the eight-column collar in all 26 rows from r−13 through r+12."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted test that row `r` holds the 8-column collar of seam `x`. -/\ndef collarRowC (s : Shape) (x r : ℤ) : Bool × ℕ :=\n  let e := rowEndsC s r\n  (decide (e.1.1 ≤ x - 4 ∧ x + 3 ≤ e.1.2), e.2 + 1)",
+        "/-- Counted test that the horizontal seam edge at `(r, x - 1)–(r, x)` is deleted. -/\ndef deletedC (s : Shape) (x r : ℤ) : Bool × ℕ :=\n  if x % 8 = 0 then\n    let a := collarRowsC s x (r - 13) 26\n    (a.1, a.2 + 1)\n  else (false, 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 222-227. Remainder and offsets are signed integer operations. This is an internal placement restriction, and Tileable at lines 88–89 remains geometric."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.pairsOkC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, seam-edge test on a list",
+      "restrictions": [
+        "Checks only the same-row right neighbour of the designated cell against the supplied list. The scan charges every entry and any deletion lookup."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted check that no right-neighbour edge from `a` in `l` is deleted. -/\ndef pairsOkC (s : Shape) (a : Cell) : List Cell → Bool × ℕ\n  | [] => (true, 1)\n  | b :: l =>\n    let r := pairsOkC s a l\n    if a.1 = b.1 ∧ a.2 + 1 = b.2 then\n      let d := deletedC s b.2 a.1\n      (!d.1 && r.1, d.2 + r.2 + 1)\n    else (r.1, r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 229-237. Right orientation suffices when every cell is used as a source. An empty target list passes."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.edgesOkC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, deleted edges of a placement",
+      "restrictions": [
+        "The first list supplies possible right endpoints and the second supplies left endpoints. Testing all internal edges of one placement uses that placement twice."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted check that no right-neighbour edge from `a` in `l` is deleted. -/\ndef pairsOkC (s : Shape) (a : Cell) : List Cell → Bool × ℕ\n  | [] => (true, 1)\n  | b :: l =>\n    let r := pairsOkC s a l\n    if a.1 = b.1 ∧ a.2 + 1 = b.2 then\n      let d := deletedC s b.2 a.1",
+        "/-- Counted check that no horizontal edge in `P` is deleted. -/\ndef edgesOkC (s : Shape) (P : List Cell) : List Cell → Bool × ℕ\n  | [] => (true, 1)\n  | a :: l =>\n    let x := pairsOkC s a P\n    let r := edgesOkC s P l\n    (x.1 && r.1, x.2 + r.2 + 1)",
+        "let b := edgesOkC s P P"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 239-245. The accumulator-free recursion charges the pair scan for every source. Vertical edges require no deletion test."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.allInC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P2–P3, tile membership; Challenge.lean, counted shape test",
+      "restrictions": [
+        "Returns true with cost one for an empty list and counts membership lookups for every element, including after an earlier failure."
+      ],
+      "restriction_excerpts": [
+        "def allInC (s : Shape) : List Cell → Bool × ℕ\n  | [] => (true, 1)\n  | p :: l =>\n    let a := memC s p\n    let r := allInC s l\n    (a.1 && r.1, a.2 + r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 247-253. This is universal membership. It accepts repetitions and makes no tile-legality claim."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.filterAllowedC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P4–P5, allowed placements; Challenge.lean, filter",
+      "restrictions": [
+        "Keeps candidates contained in the shape and avoiding every deleted internal edge. It assumes candidate legality when used as an L-placement filter.",
+        "The supplied tail is returned unfiltered, after the retained candidates; both checks are charged."
+      ],
+      "restriction_excerpts": [
+        "def filterAllowedC (s : Shape) : List (List Cell) → List (List Cell) → List (List Cell) × ℕ\n  | [], tail => (tail, 1)\n  | P :: l, tail =>\n    let a := allInC s P\n    let b := edgesOkC s P P\n    let r := filterAllowedC s l tail\n    (if a.1 && b.1 then P :: r.1 else r.1, a.2 + b.2 + r.2 + 1)",
+        "let a := filterAllowedC s (lsAt p.1 p.2) r.1"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 255-262. An empty candidate passes the two tests by vacuity. In allowedC the candidates come from lsAt."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.allowedC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P4–P5, allowed placements; Challenge.lean, enumeration",
+      "restrictions": [
+        "Generates only placements anchored at a supplied cell and surviving both containment and seam tests. Each occurrence of an anchor triggers a separate counted enumeration."
+      ],
+      "restriction_excerpts": [
+        "/-- The four L placements whose lexicographically least cell is `(r, c)`. -/\ndef lsAt (r c : ℤ) : List (List Cell) :=\n  [[(r, c), (r, c + 1), (r + 1, c)],\n   [(r, c), (r, c + 1), (r + 1, c + 1)],\n   [(r, c), (r + 1, c), (r + 1, c + 1)],\n   [(r, c), (r + 1, c - 1), (r + 1, c)]]",
+        "let a := allInC s P\n    let b := edgesOkC s P P\n    let r := filterAllowedC s l tail\n    (if a.1 && b.1 then P :: r.1 else r.1, a.2 + b.2 + r.2 + 1)",
+        "def allowedC (s : Shape) : List Cell → List (List Cell) × ℕ\n  | [] => ([], 1)\n  | p :: l =>\n    let r := allowedC s l\n    let a := filterAllowedC s (lsAt p.1 p.2) r.1\n    (a.1, r.2 + a.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 264-270. Completeness of unrestricted legal placement enumeration is not claimed here. decideCost supplies all shape cells; geometric Tileable does not use this filter."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.indexC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, first-occurrence lookup",
+      "restrictions": [
+        "Positions are zero-based. Repeated cells resolve to the first occurrence, absence gives none, and cost counts the scan through the first match or exhaustion."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted first-occurrence index lookup in a cell list. -/\ndef indexC (p : Cell) : List Cell → Option ℕ × ℕ\n  | [] => (none, 1)\n  | q :: l =>\n    if p = q then (some 0, 1)\n    else\n      let r := indexC p l\n      ((match r.1 with\n        | some k => some (k + 1)\n        | none => none), r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 272-281. The recursion offsets only a successful suffix index."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.insertNatC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, distinct insertion in a sorted index list",
+      "restrictions": [
+        "Increasing, duplicate-free input is the representation invariant. A collision yields none; finding a larger element stops the counted scan immediately."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted sorted distinct insertion of a natural number. -/\ndef insertNatC (k : ℕ) : List ℕ → Option (List ℕ) × ℕ\n  | [] => (some [k], 1)\n  | a :: A =>\n    if k < a then (some (k :: a :: A), 1)\n    else if k = a then (none, 1)\n    else\n      let r := insertNatC k A\n      ((match r.1 with\n        | some B => some (a :: B)\n        | none => none), r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 283-293. It does not validate its input. For example inserting 2 into [3,2] succeeds, which cannot occur with a sorted accumulator."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.positionsC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, prepared sweep positions",
+      "restrictions": [
+        "Indices refer to first occurrences in the sweep list. Missing cells and repeated positions fail the whole preparation.",
+        "Success returns every index in increasing order. Empty input succeeds with the empty list."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted first-occurrence index lookup in a cell list. -/\ndef indexC (p : Cell) : List Cell → Option ℕ × ℕ\n  | [] => (none, 1)\n  | q :: l =>\n    if p = q then (some 0, 1)\n    else\n      let r := indexC p l\n      ((match r.1 with\n        | some k => some (k + 1)\n        | none => none), r.2 + 1)",
+        "/-- Counted sorted distinct insertion of a natural number. -/\ndef insertNatC (k : ℕ) : List ℕ → Option (List ℕ) × ℕ\n  | [] => (some [k], 1)\n  | a :: A =>\n    if k < a then (some (k :: a :: A), 1)\n    else if k = a then (none, 1)",
+        "/-- Counted sorted distinct sweep positions of the cells in `P`. -/\ndef positionsC (L : List Cell) : List Cell → Option (List ℕ) × ℕ\n  | [] => (some [], 1)\n  | p :: P =>\n    let a := positionsC L P\n    let b := indexC p L\n    match a.1, b.1 with\n    | some ks, some k =>\n      let c := insertNatC k ks\n      (c.1, a.2 + b.2 + c.2 + 1)\n    | _, _ => (none, a.2 + b.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 295-305. The tail is prepared before the head is inserted; the returned cost includes searches and attempted insertions."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.Prepared",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, placement record for the sweep",
+      "restrictions": [
+        "A plain triple stores first index, sorted remaining indices and original cells. Consistency, sortedness and legality are external to the type."
+      ],
+      "restriction_excerpts": [
+        "/-- A prepared placement: first sweep index, remaining sorted indices, and cells. -/\nabbrev Prepared := ℕ × List ℕ × List Cell",
+        "match a.1 with\n    | some (k :: ks) => ((k, ks, P) :: r.1, a.2 + r.2 + 1)\n    | _ => (r.1, a.2 + r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 307-308. prepC derives the index fields from the cells for records used in the sweep."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.prepC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, preparation along a sweep order",
+      "restrictions": [
+        "Drops empty candidates and those with absent or repeated positions. It keeps the first sorted position as key, the rest as a list, and the original cells as payload."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted sorted distinct sweep positions of the cells in `P`. -/\ndef positionsC (L : List Cell) : List Cell → Option (List ℕ) × ℕ\n  | [] => (some [], 1)\n  | p :: P =>\n    let a := positionsC L P\n    let b := indexC p L\n    match a.1, b.1 with\n    | some ks, some k =>\n      let c := insertNatC k ks\n      (c.1, a.2 + b.2 + c.2 + 1)\n    | _, _ => (none, a.2 + b.2 + 1)",
+        "/-- Counted preparation of candidate placements along `L`. -/\ndef prepC (L : List Cell) : List (List Cell) → List Prepared × ℕ\n  | [] => ([], 1)\n  | P :: Ps =>\n    let a := positionsC L P\n    let r := prepC L Ps\n    match a.1 with\n    | some (k :: ks) => ((k, ks, P) :: r.1, a.2 + r.2 + 1)\n    | _ => (r.1, a.2 + r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 310-318. Preparation charges every candidate and preserves the order of successes. Legality is supplied by the placement generator."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.State",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, sweep DP state",
+      "restrictions": [
+        "An ordinary pair of lists encodes a sorted frontier of future covered indices and one witness history. The type does not enforce their invariants."
+      ],
+      "restriction_excerpts": [
+        "/-- A sweep DP state: sorted already-covered future indices and chosen tiles. -/\nabbrev State := List ℕ × Witness"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 320-321. The disjoint insertions at lines 343–366 keep reachable frontiers distinct and sorted from the seed at line 406."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.eqNatsC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, counted structural list equality",
+      "restrictions": [
+        "Equality compares list order and multiplicity and stops at the first mismatch. The natural counter charges one per inspected pair of constructors."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted equality test on sorted index lists. -/\ndef eqNatsC : List ℕ → List ℕ → Bool × ℕ\n  | [], [] => (true, 1)\n  | a :: A, b :: B =>\n    if a = b then\n      let r := eqNatsC A B\n      (r.1, r.2 + 1)\n    else (false, 1)\n  | _, _ => (false, 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 323-331. The value is ordinary list equality even on unsorted inputs. On sorted distinct frontiers it is also set equality."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.addStateC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, frontier-table deduplication",
+      "restrictions": [
+        "Only the frontier list is the deduplication key. The first existing representative and its witness survive a match; inserting into an already duplicated table does not repair it."
+      ],
+      "restriction_excerpts": [
+        "def addStateC (x : State) : List State → List State × ℕ\n  | [] => ([x], 1)\n  | y :: acc =>\n    let e := eqNatsC x.1 y.1\n    if e.1 then (y :: acc, e.2 + 1)\n    else\n      let r := addStateC x acc\n      (y :: r.1, e.2 + r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 333-341. The count includes list comparisons. Equal reachable frontiers have the same remaining coverage obligations, so one history suffices for recovery."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.insertAllC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, disjoint merge of index lists",
+      "restrictions": [
+        "Inserts each source index into the sorted distinct accumulator, failing on overlap or a repeated source index. Empty source returns the accumulator without validating it."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted sorted distinct insertion of a natural number. -/\ndef insertNatC (k : ℕ) : List ℕ → Option (List ℕ) × ℕ\n  | [] => (some [k], 1)\n  | a :: A =>\n    if k < a then (some (k :: a :: A), 1)\n    else if k = a then (none, 1)\n    else\n      let r := insertNatC k A\n      ((match r.1 with\n        | some B => some (a :: B)\n        | none => none), r.2 + 1)",
+        "/-- Counted disjoint merge of sorted index lists. -/\ndef insertAllC : List ℕ → List ℕ → Option (List ℕ) × ℕ\n  | [], A => (some A, 1)\n  | k :: ks, A =>\n    let a := insertNatC k A\n    match a.1 with\n    | some B =>\n      let r := insertAllC ks B\n      (r.1, a.2 + r.2 + 1)\n    | none => (none, a.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 343-352. Source order need not be sorted for this fold to work. Cost charges individual insertions until failure or exhaustion."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.branchC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, sweep branching",
+      "restrictions": [
+        "The caller supplies candidates whose first index is the current position. Branching tests only the remaining indices for collision, prepends the chosen tile, and merges equal resulting frontiers."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted branching of a sweep state over candidate placements. -/\ndef branchC (x : State) : List Prepared → List State → List State × ℕ\n  | [], acc => (acc, 1)\n  | q :: qs, acc =>\n    let a := insertAllC q.2.1 x.1\n    match a.1 with\n    | some B =>\n      let b := addStateC (B, q.2.2 :: x.2) acc\n      let r := branchC x qs b.1\n      (r.1, a.2 + b.2 + r.2 + 1)\n    | none =>\n      let r := branchC x qs acc\n      (r.1, a.2 + r.2 + 1)",
+        "/-- Counted filter of prepared placements starting at position `i`. -/\ndef candsC (i : ℕ) : List Prepared → List Prepared × ℕ\n  | [] => ([], 1)\n  | q :: qs =>\n    let r := candsC i qs\n    (if q.1 = i then q :: r.1 else r.1, r.2 + 1)",
+        "let c := candsC i Qs\n    let a := stepC i c.1 xs []"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 354-366. No first-index or tile-shape test is repeated here. The counter includes disjoint merges, state insertion and candidate scans."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.succC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, transition at a sweep index",
+      "restrictions": [
+        "Tests only the frontier head against i. Its coverage interpretation requires increasing future indices with none below i and candidates starting at i."
+      ],
+      "restriction_excerpts": [
+        "/-- A sweep DP state: sorted already-covered future indices and chosen tiles. -/\nabbrev State := List ℕ × Witness",
+        "def succC (i : ℕ) (cands : List Prepared) (x : State) (acc : List State) :\n    List State × ℕ :=\n  match x.1 with\n  | k :: A =>\n    if k = i then\n      let b := addStateC (A, x.2) acc\n      (b.1, b.2 + 1)\n    else branchC x cands acc\n  | [] => branchC x cands acc",
+        "/-- Counted filter of prepared placements starting at position `i`. -/\ndef candsC (i : ℕ) : List Prepared → List Prepared × ℕ\n  | [] => ([], 1)\n  | q :: qs =>\n    let r := candsC i qs\n    (if q.1 = i then q :: r.1 else r.1, r.2 + 1)",
+        "let c := candsC i Qs\n    let a := stepC i c.1 xs []"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 368-377. A hit consumes the head without adding a tile. Both other arms directly forward the counted branch operation."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.stepC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, state-table transition",
+      "restrictions": [
+        "Uses one index and one candidate list for the whole table and accumulates successors into the supplied initial table, retaining one witness per reachable key when seeded without duplicate keys."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted state-table deduplicating insertion. -/\ndef addStateC (x : State) : List State → List State × ℕ\n  | [] => ([x], 1)\n  | y :: acc =>\n    let e := eqNatsC x.1 y.1\n    if e.1 then (y :: acc, e.2 + 1)\n    else\n      let r := addStateC x acc\n      (y :: r.1, e.2 + r.2 + 1)",
+        "/-- Counted sweep transition over a state table. -/\ndef stepC (i : ℕ) (cands : List Prepared) : List State → List State → List State × ℕ\n  | [], acc => (acc, 1)\n  | x :: xs, acc =>\n    let a := succC i cands x acc\n    let r := stepC i cands xs a.1\n    (r.1, a.2 + r.2 + 1)",
+        "let a := stepC i c.1 xs []"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 379-385. Every state is visited and its transition charged; runC starts each next table empty."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.candsC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, prepared placement lookup",
+      "restrictions": [
+        "Matches the stored first index only, preserving record order and charging the full list scan."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted filter of prepared placements starting at position `i`. -/\ndef candsC (i : ℕ) : List Prepared → List Prepared × ℕ\n  | [] => ([], 1)\n  | q :: qs =>\n    let r := candsC i qs\n    (if q.1 = i then q :: r.1 else r.1, r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 387-392. It trusts the prepared key. A valid candidate at another starting index belongs to another step."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.runC",
+      "discipline": "tcs",
+      "canonical_reference": "Challenge.lean, sweep loop over a fixed order",
+      "restrictions": [
+        "Performs precisely one iteration per element of the remaining cell list, using only its length at this stage. Indices increase from i; the terminal table is returned unchanged."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted sweep loop over positions `i, i + 1, ...`. -/\ndef runC (Qs : List Prepared) : ℕ → List Cell → List State → List State × ℕ\n  | _, [], xs => (xs, 1)\n  | i, _ :: L, xs =>\n    let c := candsC i Qs\n    let a := stepC i c.1 xs []\n    let r := runC Qs (i + 1) L a.1\n    (r.1, c.2 + a.2 + r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 394-401. The list is a structural counter for the full sweep. Prepared records already contain positions. Each round charges filtering and the table transition."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.sweepC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P2–P5, exact-cover construction; Challenge.lean, sweep core",
+      "restrictions": [
+        "Starts at index zero with one empty-frontier, empty-history state, then returns the first terminal witness or none for an empty table.",
+        "Completeness is relative to the supplied placements and sweep universe. The caller supplies a duplicate-free cell order and legal L candidates for the geometric interpretation."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted exact-cover sweep along `L` with placements `Ps`. -/\ndef sweepC (L : List Cell) (Ps : List (List Cell)) : Option Witness × ℕ :=\n  let q := prepC L Ps\n  let r := runC q.1 0 L [([], [])]\n  match r.1 with\n  | x :: _ => (some x.2, q.2 + r.2 + 1)\n  | [] => (none, q.2 + r.2 + 1)",
+        "/-- Counted sorted distinct sweep positions of the cells in `P`. -/\ndef positionsC (L : List Cell) : List Cell → Option (List ℕ) × ℕ\n  | [] => (some [], 1)\n  | p :: P =>\n    let a := positionsC L P\n    let b := indexC p L\n    match a.1, b.1 with\n    | some ks, some k =>\n      let c := insertNatC k ks\n      (c.1, a.2 + b.2 + c.2 + 1)\n    | _, _ => (none, a.2 + b.2 + 1)",
+        "given a duplicate-free list of cells of a defect-free orthogonally convex\nregion, `solveCellsCost` decides tileability in at most `2^3952 (n + 1)^3`\ncounted steps and returns a tiling on every positive instance.",
+        "/-- Counted decider on a 0-based `Shape`. -/\ndef decideCost (s : Shape) : Option Witness × ℕ :=\n  let c := cellsC s\n  let o := sortC s c.1\n  let a := allowedC s c.1\n  let w := sweepC o.1 a.1\n  (w.1, c.2 + o.2 + a.2 + w.2)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 403-409. Prepared positions are in range. After all positions of L are processed no reachable frontier can retain a future index, so a second emptiness test is unnecessary."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.decideCost",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P2–P5, decision with recovery; Challenge.lean, row-interval decider",
+      "restrictions": [
+        "Operates on zero-based rows, sorts expanded cells by sweep key and considers only seam-allowed placements. Its cost is the sum of the four stage counters."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted decider on a 0-based `Shape`. -/\ndef decideCost (s : Shape) : Option Witness × ℕ :=\n  let c := cellsC s\n  let o := sortC s c.1\n  let a := allowedC s c.1\n  let w := sweepC o.1 a.1\n  (w.1, c.2 + o.2 + a.2 + w.2)",
+        "/-- Counted enumeration of all allowed L placements for cells in a list. -/\ndef allowedC (s : Shape) : List Cell → List (List Cell) × ℕ\n  | [] => ([], 1)\n  | p :: l =>\n    let r := allowedC s l\n    let a := filterAllowedC s (lsAt p.1 p.2) r.1\n    (a.1, r.2 + a.2 + 1)",
+        "/-- Counted sweep-key comparison. -/\ndef keyLeC (s : Shape) (p q : Cell) : Bool × ℕ :=\n  let a := labelC s p\n  let b := labelC s q\n  (decide (LexLe (a.1, p.1, p.2) (b.1, q.1, q.2)), a.2 + b.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 411-417. This is the specified sweep implementation. The headline compares its wrapper with unrestricted geometric tileability on the promised class."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.shiftCell",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, translation of explicit grid cells",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 421-423. Independent addition of arbitrary signed integer offsets is ordinary lattice translation."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.shiftTileC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P2–P3, witness in original coordinates; Challenge.lean, counted translation",
+      "restrictions": [
+        "Maps translation over a list in the given order, preserving repetitions and charging one per cons plus one for nil."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted translation of every cell in a tile by `(dr, dc)`. -/\ndef shiftTileC (dr dc : ℤ) : List Cell → List Cell × ℕ\n  | [] => ([], 1)\n  | p :: ps =>\n    let r := shiftTileC dr dc ps\n    (shiftCell dr dc p :: r.1, r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 425-430. Any list length is accepted. Translation of a legal tile stays legal because every corner receives the same offset."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.shiftWitnessC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P2–P3, witness in original coordinates; Challenge.lean, counted translation",
+      "restrictions": [
+        "Preserves both list levels and their order, charging for each tile translation as well as the outer traversal and base case."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted translation of every cell in a tile by `(dr, dc)`. -/\ndef shiftTileC (dr dc : ℤ) : List Cell → List Cell × ℕ\n  | [] => ([], 1)\n  | p :: ps =>\n    let r := shiftTileC dr dc ps\n    (shiftCell dr dc p :: r.1, r.2 + 1)",
+        "/-- Counted translation of every tile in a witness by `(dr, dc)`. -/\ndef shiftWitnessC (dr dc : ℤ) : Witness → Witness × ℕ\n  | [] => ([], 1)\n  | t :: ts =>\n    let a := shiftTileC dr dc t\n    let r := shiftWitnessC dr dc ts\n    (a.1 :: r.1, a.2 + r.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 432-438. Uniform translation preserves distinctness, multiplicities and exact coverage of the translated region."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.boundsAccC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, recentering; Challenge.lean, explicit-list frontend",
+      "restrictions": [
+        "The three extrema include the caller’s seeds and track only minimum row, maximum row and minimum column.",
+        "The count is the length of the scanned list plus one, including the base case."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted bounding-box scan computing `(minRow, maxRow, minCol)` and cell count. -/\ndef boundsAccC : ℤ → ℤ → ℤ → List Cell → (ℤ × ℤ × ℤ) × ℕ\n  | r0, r1, c0, [] => ((r0, r1, c0), 1)\n  | r0, r1, c0, p :: ps =>\n    let r := boundsAccC (min r0 p.1) (max r1 p.1) (min c0 p.2) ps\n    (r.1, r.2 + 1)",
+        "| p :: ps =>\n    let L := p :: ps\n    let b := boundsAccC p.1 p.1 p.2 ps\n    let r0 := b.1.1\n    let r1 := b.1.2.1\n    let c0 := b.1.2.2\n    let h := min (r1 - r0 + 1).toNat b.2"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 440-445. The wrapper seeds with the first cell and scans the tail, making the counter equal to the full nonempty list length."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.rowSpanAccC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, inclusive row intervals; Challenge.lean, frontend scan",
+      "restrictions": [
+        "Folds the translated columns of the designated row into an optional seed interval. Only the extrema survive, so interpreting the span as occupancy fills any gaps."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted scan finding `(minCol - c0, maxCol - c0)` among cells of `L` in row `r`. -/\ndef rowSpanAccC (r c0 : ℤ) : Option RowInterval → List Cell → Option RowInterval × ℕ\n  | acc, [] => (acc, 1)\n  | acc, p :: ps =>\n    let acc' :=\n      if p.1 = r then\n        match acc with\n        | none => some (p.2 - c0, p.2 - c0)\n        | some (lo, hi) => some (min lo (p.2 - c0), max hi (p.2 - c0))\n      else acc\n    let res := rowSpanAccC r c0 acc' ps\n    (res.1, res.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 447-458. With an initial none, an absent row returns none. The subtraction is in ℤ and can be negative for arbitrary c0. The counter increases for every input cell."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.buildRowsC",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1, row-interval representation; Challenge.lean, row builder",
+      "restrictions": [
+        "Constructs exactly k consecutive rows beginning at r. A fresh full scan per row produces its translated interval hull or none; other rows are omitted."
+      ],
+      "restriction_excerpts": [
+        "/-- Counted scan finding `(minCol - c0, maxCol - c0)` among cells of `L` in row `r`. -/\ndef rowSpanAccC (r c0 : ℤ) : Option RowInterval → List Cell → Option RowInterval × ℕ\n  | acc, [] => (acc, 1)\n  | acc, p :: ps =>\n    let acc' :=\n      if p.1 = r then\n        match acc with\n        | none => some (p.2 - c0, p.2 - c0)\n        | some (lo, hi) => some (min lo (p.2 - c0), max hi (p.2 - c0))\n      else acc",
+        "/-- Counted construction of `k` row intervals starting at row `r`, columns shifted by `-c0`. -/\ndef buildRowsC (c0 : ℤ) (L : List Cell) : ℤ → ℕ → Shape × ℕ\n  | _, 0 => ([], 1)\n  | r, k + 1 =>\n    let row := rowSpanAccC r c0 none L\n    let rest := buildRowsC c0 L (r + 1) k\n    (row.1 :: rest.1, row.2 + rest.2 + 1)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 460-466. A zero-length request returns an empty shape at cost one. Row convexity supplies exact occupancy when these hulls are expanded."
+    },
+    {
+      "decl": "LTrominoOrthoconvexMain.solveCellsCost",
+      "discipline": "tcs",
+      "canonical_reference": "The informal source document P1–P5, promised explicit-cell problem; formalization.yaml, Theorem 1",
+      "restrictions": [
+        "The correctness and complexity guarantees assume a duplicate-free list whose finite set is orthoconvex. There is no input-validation branch.",
+        "Empty input returns an empty witness at cost one. On nonempty lists the row count is capped at list length after Int.toNat of the inclusive span.",
+        "The cubic bound counts instrumented steps with unit-cost word arithmetic in expanded cell count. Arbitrarily long absolute-coordinate digit costs are outside that count."
+      ],
+      "restriction_excerpts": [
+        "/-- Computable polynomial-time decider and witness-recovery procedure\nreturning `(witness?, steps)`. Under the input promise that `L : List Cell` is\na duplicate-free list whose cell set `R = L.toFinset` at arbitrary integer\ncoordinates is orthogonally convex (including the empty-set convention `R = ∅`,\nfor which `solveCellsCost [] = (some [], 1)`), `orthoconvex_polytime_decider`\nguarantees exact L-tromino tileability decision, valid tiling witness recovery\n(`ExactCover` and `IsTiling`), and the cubic counted-step bound\n`≤ 2 ^ 3952 * (R.card + 1) ^ 3`. Inputs outside this promise are not guaranteed\nto be decided faithfully. -/\ndef solveCellsCost : List Cell → Option Witness × ℕ\n  | [] => (some [], 1)\n  | p :: ps =>\n    let L := p :: ps\n    let b := boundsAccC p.1 p.1 p.2 ps\n    let r0 := b.1.1\n    let r1 := b.1.2.1\n    let c0 := b.1.2.2\n    let h := min (r1 - r0 + 1).toNat b.2\n    let sh := buildRowsC c0 L r0 h\n    let dec := decideCost sh.1\n    match dec.1 with\n    | none => (none, b.2 + sh.2 + dec.2 + 1)\n    | some w =>\n      let sw := shiftWitnessC r0 c0 w\n      (some sw.1, b.2 + sh.2 + dec.2 + sw.2 + 1)",
+        "/-- Counted scan finding `(minCol - c0, maxCol - c0)` among cells of `L` in row `r`. -/\ndef rowSpanAccC (r c0 : ℤ) : Option RowInterval → List Cell → Option RowInterval × ℕ\n  | acc, [] => (acc, 1)\n  | acc, p :: ps =>\n    let acc' :=\n      if p.1 = r then\n        match acc with\n        | none => some (p.2 - c0, p.2 - c0)\n        | some (lo, hi) => some (min lo (p.2 - c0), max hi (p.2 - c0))\n      else acc",
+        "Every recursive step across all four phases (`boundsAccC`, `buildRowsC` /\n`rowSpanAccC`, `decideCost`, `shiftWitnessC` / `shiftTileC`) is explicitly\ncounted in the `.2` component of `solveCellsCost`, with zero library `List` or\n`Finset` functions invoked inside the algorithm. Single word operations on\ninteger coordinates and indices are unit-cost (word-RAM), and after the initial\n`(-r0, -c0)` translation all coordinates inside `decideCost` lie in\n`[-13, n + 13]` (`O(log n)` bits).",
+        "theorem orthoconvex_polytime_decider (L : List Cell)\n    (hnodup : L.Nodup) (horth : Orthoconvex L.toFinset) :\n    ((solveCellsCost L).1.isSome = true ↔ Tileable L.toFinset) ∧\n    (∀ w : Witness, (solveCellsCost L).1 = some w →\n      ExactCover L.toFinset w ∧\n      IsTiling L.toFinset (w.map List.toFinset).toFinset) ∧\n    (solveCellsCost L).2 ≤ 2 ^ 3952 * (L.toFinset.card + 1) ^ 3 := by",
+        "An explicit decider, solveCellsCost, takes the n cells of such a region, decides tileability, returns a checked tiling when one exists and halts within 2^3952(n+1)^3 counted steps."
+      ],
+      "stated_in": [
+        "definition",
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 468-492, 505-512. Connectivity gives inclusive row span ≤ list length and row convexity makes every reconstructed hull exact. Translating a successful witness back restores the original coordinates."
+    }
+  ],
+  "shipped_source_files": 6
+}
