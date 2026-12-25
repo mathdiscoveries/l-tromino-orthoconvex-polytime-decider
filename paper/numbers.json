@@ -1,0 +1,1878 @@
+{
+  "checks": [
+    {
+      "detail": "Section 1 pythonbox asserts pass",
+      "name": "box_snippet",
+      "ok": true
+    },
+    {
+      "detail": "regenerated canonical JSON equals the archived certificate",
+      "name": "certificate_bit_identical",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "two_closures_agree",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "closure_no_violation",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "closure_v_subset_u",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "closure_ends_with_zero",
+      "ok": true
+    },
+    {
+      "detail": "H1-H6 by search and by sweep",
+      "name": "hand_suite",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hand_non_skew",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h5_strand_unique",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_3x4_agree",
+      "ok": true
+    },
+    {
+      "detail": "direct subset scan finds exactly the enumerated classes",
+      "name": "translation_classes_3x4",
+      "ok": true
+    },
+    {
+      "detail": "placement weighting equals the direct subset count",
+      "name": "fixed_box_weighting_3x4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "empty_region_tileable",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_5x5_agree",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mod3_untileable",
+      "ok": true
+    },
+    {
+      "detail": "archived per-area 5 x 5 table equals recomputation",
+      "name": "dual_blind_5x5_table_matches",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bulge_tiling_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bulge_non_skew",
+      "ok": true
+    },
+    {
+      "detail": "every trust-boundary closure hash equals the manifest",
+      "name": "closure_hashes_in_manifest",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_receipt_pass",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mutants_all_caught",
+      "ok": true
+    },
+    {
+      "detail": "random and deep-bulge decomposition audits all pass",
+      "name": "decompositions_audited",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "random_suite_consistent",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deep_suite_consistent",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "box3",
+      "note": "input_param:small box rows",
+      "raw": "3"
+    },
+    {
+      "key": "box4",
+      "note": "input_param:small box columns",
+      "raw": "4"
+    },
+    {
+      "key": "box5",
+      "note": "input_param:large box side",
+      "raw": "5"
+    },
+    {
+      "key": "width",
+      "note": "input_param:collar width (columns)",
+      "raw": "8"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "a5_10_ns": {
+      "auxiliary": true,
+      "key": "a5_10_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "2188",
+      "tex": "2188",
+      "word": "two thousand one hundred eighty-eight"
+    },
+    "a5_10_nstile": {
+      "auxiliary": true,
+      "key": "a5_10_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_10_tile": {
+      "auxiliary": true,
+      "key": "a5_10_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_10_tot": {
+      "auxiliary": true,
+      "key": "a5_10_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "2944",
+      "tex": "2944",
+      "word": "two thousand nine hundred forty-four"
+    },
+    "a5_11_ns": {
+      "auxiliary": true,
+      "key": "a5_11_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "2850",
+      "tex": "2850",
+      "word": "two thousand eight hundred fifty"
+    },
+    "a5_11_nstile": {
+      "auxiliary": true,
+      "key": "a5_11_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_11_tile": {
+      "auxiliary": true,
+      "key": "a5_11_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_11_tot": {
+      "auxiliary": true,
+      "key": "a5_11_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "3702",
+      "tex": "3702",
+      "word": "three thousand seven hundred two"
+    },
+    "a5_12_ns": {
+      "auxiliary": true,
+      "key": "a5_12_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "3187",
+      "tex": "3187",
+      "word": "three thousand one hundred eighty-seven"
+    },
+    "a5_12_nstile": {
+      "auxiliary": true,
+      "key": "a5_12_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "1319",
+      "tex": "1319",
+      "word": "one thousand three hundred nineteen"
+    },
+    "a5_12_tile": {
+      "auxiliary": true,
+      "key": "a5_12_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "1681",
+      "tex": "1681",
+      "word": "one thousand six hundred eighty-one"
+    },
+    "a5_12_tot": {
+      "auxiliary": true,
+      "key": "a5_12_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "4021",
+      "tex": "4021",
+      "word": "four thousand twenty-one"
+    },
+    "a5_13_ns": {
+      "auxiliary": true,
+      "key": "a5_13_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "3181",
+      "tex": "3181",
+      "word": "three thousand one hundred eighty-one"
+    },
+    "a5_13_nstile": {
+      "auxiliary": true,
+      "key": "a5_13_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_13_tile": {
+      "auxiliary": true,
+      "key": "a5_13_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_13_tot": {
+      "auxiliary": true,
+      "key": "a5_13_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "3931",
+      "tex": "3931",
+      "word": "three thousand nine hundred thirty-one"
+    },
+    "a5_14_ns": {
+      "auxiliary": true,
+      "key": "a5_14_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "2848",
+      "tex": "2848",
+      "word": "two thousand eight hundred forty-eight"
+    },
+    "a5_14_nstile": {
+      "auxiliary": true,
+      "key": "a5_14_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_14_tile": {
+      "auxiliary": true,
+      "key": "a5_14_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_14_tot": {
+      "auxiliary": true,
+      "key": "a5_14_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "3470",
+      "tex": "3470",
+      "word": "three thousand four hundred seventy"
+    },
+    "a5_15_ns": {
+      "auxiliary": true,
+      "key": "a5_15_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "2330",
+      "tex": "2330",
+      "word": "two thousand three hundred thirty"
+    },
+    "a5_15_nstile": {
+      "auxiliary": true,
+      "key": "a5_15_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "1682",
+      "tex": "1682",
+      "word": "one thousand six hundred eighty-two"
+    },
+    "a5_15_tile": {
+      "auxiliary": true,
+      "key": "a5_15_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "2006",
+      "tex": "2006",
+      "word": "two thousand six"
+    },
+    "a5_15_tot": {
+      "auxiliary": true,
+      "key": "a5_15_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "2822",
+      "tex": "2822",
+      "word": "two thousand eight hundred twenty-two"
+    },
+    "a5_16_ns": {
+      "auxiliary": true,
+      "key": "a5_16_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "1702",
+      "tex": "1702",
+      "word": "one thousand seven hundred two"
+    },
+    "a5_16_nstile": {
+      "auxiliary": true,
+      "key": "a5_16_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_16_tile": {
+      "auxiliary": true,
+      "key": "a5_16_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_16_tot": {
+      "auxiliary": true,
+      "key": "a5_16_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "2067",
+      "tex": "2067",
+      "word": "two thousand sixty-seven"
+    },
+    "a5_17_ns": {
+      "auxiliary": true,
+      "key": "a5_17_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "1126",
+      "tex": "1126",
+      "word": "one thousand one hundred twenty-six"
+    },
+    "a5_17_nstile": {
+      "auxiliary": true,
+      "key": "a5_17_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_17_tile": {
+      "auxiliary": true,
+      "key": "a5_17_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_17_tot": {
+      "auxiliary": true,
+      "key": "a5_17_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "1388",
+      "tex": "1388",
+      "word": "one thousand three hundred eighty-eight"
+    },
+    "a5_18_ns": {
+      "auxiliary": true,
+      "key": "a5_18_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "668",
+      "tex": "668",
+      "word": "six hundred sixty-eight"
+    },
+    "a5_18_nstile": {
+      "auxiliary": true,
+      "key": "a5_18_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "588",
+      "tex": "588",
+      "word": "five hundred eighty-eight"
+    },
+    "a5_18_tile": {
+      "auxiliary": true,
+      "key": "a5_18_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "748",
+      "tex": "748",
+      "word": "seven hundred forty-eight"
+    },
+    "a5_18_tot": {
+      "auxiliary": true,
+      "key": "a5_18_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "844",
+      "tex": "844",
+      "word": "eight hundred forty-four"
+    },
+    "a5_19_ns": {
+      "auxiliary": true,
+      "key": "a5_19_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "352",
+      "tex": "352",
+      "word": "three hundred fifty-two"
+    },
+    "a5_19_nstile": {
+      "auxiliary": true,
+      "key": "a5_19_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_19_tile": {
+      "auxiliary": true,
+      "key": "a5_19_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_19_tot": {
+      "auxiliary": true,
+      "key": "a5_19_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "466",
+      "tex": "466",
+      "word": "four hundred sixty-six"
+    },
+    "a5_1_ns": {
+      "auxiliary": true,
+      "key": "a5_1_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_1_nstile": {
+      "auxiliary": true,
+      "key": "a5_1_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_1_tile": {
+      "auxiliary": true,
+      "key": "a5_1_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_1_tot": {
+      "auxiliary": true,
+      "key": "a5_1_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "a5_20_ns": {
+      "auxiliary": true,
+      "key": "a5_20_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "164",
+      "tex": "164",
+      "word": "one hundred sixty-four"
+    },
+    "a5_20_nstile": {
+      "auxiliary": true,
+      "key": "a5_20_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_20_tile": {
+      "auxiliary": true,
+      "key": "a5_20_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_20_tot": {
+      "auxiliary": true,
+      "key": "a5_20_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "230",
+      "tex": "230",
+      "word": "two hundred thirty"
+    },
+    "a5_21_ns": {
+      "auxiliary": true,
+      "key": "a5_21_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "a5_21_nstile": {
+      "auxiliary": true,
+      "key": "a5_21_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "61",
+      "tex": "61",
+      "word": "sixty-one"
+    },
+    "a5_21_tile": {
+      "auxiliary": true,
+      "key": "a5_21_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "97",
+      "tex": "97",
+      "word": "ninety-seven"
+    },
+    "a5_21_tot": {
+      "auxiliary": true,
+      "key": "a5_21_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "105",
+      "tex": "105",
+      "word": "one hundred five"
+    },
+    "a5_22_ns": {
+      "auxiliary": true,
+      "key": "a5_22_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "a5_22_nstile": {
+      "auxiliary": true,
+      "key": "a5_22_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_22_tile": {
+      "auxiliary": true,
+      "key": "a5_22_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_22_tot": {
+      "auxiliary": true,
+      "key": "a5_22_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "a5_23_ns": {
+      "auxiliary": true,
+      "key": "a5_23_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "a5_23_nstile": {
+      "auxiliary": true,
+      "key": "a5_23_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_23_tile": {
+      "auxiliary": true,
+      "key": "a5_23_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_23_tot": {
+      "auxiliary": true,
+      "key": "a5_23_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "a5_24_ns": {
+      "auxiliary": true,
+      "key": "a5_24_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_24_nstile": {
+      "auxiliary": true,
+      "key": "a5_24_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_24_tile": {
+      "auxiliary": true,
+      "key": "a5_24_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "a5_24_tot": {
+      "auxiliary": true,
+      "key": "a5_24_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "a5_25_ns": {
+      "auxiliary": true,
+      "key": "a5_25_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_25_nstile": {
+      "auxiliary": true,
+      "key": "a5_25_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_25_tile": {
+      "auxiliary": true,
+      "key": "a5_25_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_25_tot": {
+      "auxiliary": true,
+      "key": "a5_25_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "a5_2_ns": {
+      "auxiliary": true,
+      "key": "a5_2_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_2_nstile": {
+      "auxiliary": true,
+      "key": "a5_2_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_2_tile": {
+      "auxiliary": true,
+      "key": "a5_2_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_2_tot": {
+      "auxiliary": true,
+      "key": "a5_2_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "a5_3_ns": {
+      "auxiliary": true,
+      "key": "a5_3_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_3_nstile": {
+      "auxiliary": true,
+      "key": "a5_3_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_3_tile": {
+      "auxiliary": true,
+      "key": "a5_3_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "a5_3_tot": {
+      "auxiliary": true,
+      "key": "a5_3_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "a5_4_ns": {
+      "auxiliary": true,
+      "key": "a5_4_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "a5_4_nstile": {
+      "auxiliary": true,
+      "key": "a5_4_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_4_tile": {
+      "auxiliary": true,
+      "key": "a5_4_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_4_tot": {
+      "auxiliary": true,
+      "key": "a5_4_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "a5_5_ns": {
+      "auxiliary": true,
+      "key": "a5_5_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "a5_5_nstile": {
+      "auxiliary": true,
+      "key": "a5_5_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_5_tile": {
+      "auxiliary": true,
+      "key": "a5_5_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_5_tot": {
+      "auxiliary": true,
+      "key": "a5_5_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "59",
+      "tex": "59",
+      "word": "fifty-nine"
+    },
+    "a5_6_ns": {
+      "auxiliary": true,
+      "key": "a5_6_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "88",
+      "tex": "88",
+      "word": "eighty-eight"
+    },
+    "a5_6_nstile": {
+      "auxiliary": true,
+      "key": "a5_6_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "a5_6_tile": {
+      "auxiliary": true,
+      "key": "a5_6_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "58",
+      "tex": "58",
+      "word": "fifty-eight"
+    },
+    "a5_6_tot": {
+      "auxiliary": true,
+      "key": "a5_6_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "174",
+      "tex": "174",
+      "word": "one hundred seventy-four"
+    },
+    "a5_7_ns": {
+      "auxiliary": true,
+      "key": "a5_7_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "278",
+      "tex": "278",
+      "word": "two hundred seventy-eight"
+    },
+    "a5_7_nstile": {
+      "auxiliary": true,
+      "key": "a5_7_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_7_tile": {
+      "auxiliary": true,
+      "key": "a5_7_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_7_tot": {
+      "auxiliary": true,
+      "key": "a5_7_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "460",
+      "tex": "460",
+      "word": "four hundred sixty"
+    },
+    "a5_8_ns": {
+      "auxiliary": true,
+      "key": "a5_8_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "698",
+      "tex": "698",
+      "word": "six hundred ninety-eight"
+    },
+    "a5_8_nstile": {
+      "auxiliary": true,
+      "key": "a5_8_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_8_tile": {
+      "auxiliary": true,
+      "key": "a5_8_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "a5_8_tot": {
+      "auxiliary": true,
+      "key": "a5_8_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "1044",
+      "tex": "1044",
+      "word": "one thousand forty-four"
+    },
+    "a5_9_ns": {
+      "auxiliary": true,
+      "key": "a5_9_ns",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "1421",
+      "tex": "1421",
+      "word": "one thousand four hundred twenty-one"
+    },
+    "a5_9_nstile": {
+      "auxiliary": true,
+      "key": "a5_9_nstile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "312",
+      "tex": "312",
+      "word": "three hundred twelve"
+    },
+    "a5_9_tile": {
+      "auxiliary": true,
+      "key": "a5_9_tile",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "520",
+      "tex": "520",
+      "word": "five hundred twenty"
+    },
+    "a5_9_tot": {
+      "auxiliary": true,
+      "key": "a5_9_tot",
+      "note": "5 x 5 census by area",
+      "ratio": null,
+      "raw": "2002",
+      "tex": "2002",
+      "word": "two thousand two"
+    },
+    "area_H1": {
+      "auxiliary": false,
+      "key": "area_H1",
+      "note": "Area of H1",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "area_H2": {
+      "auxiliary": false,
+      "key": "area_H2",
+      "note": "Area of H2",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "area_H5": {
+      "auxiliary": false,
+      "key": "area_H5",
+      "note": "Area of H5",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "area_H6": {
+      "auxiliary": false,
+      "key": "area_H6",
+      "note": "Area of H6",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "audit_n": {
+      "auxiliary": false,
+      "key": "audit_n",
+      "note": "Audited planar decompositions",
+      "ratio": null,
+      "raw": "67",
+      "tex": "67",
+      "word": "sixty-seven"
+    },
+    "box3": {
+      "auxiliary": false,
+      "key": "box3",
+      "note": "input_param:small box rows",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "box4": {
+      "auxiliary": false,
+      "key": "box4",
+      "note": "input_param:small box columns",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "box5": {
+      "auxiliary": false,
+      "key": "box5",
+      "note": "input_param:large box side",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "bulge_bag": {
+      "auxiliary": false,
+      "key": "bulge_bag",
+      "note": "Largest bag (reference)",
+      "ratio": null,
+      "raw": "321",
+      "tex": "321",
+      "word": "three hundred twenty-one"
+    },
+    "bulge_cells": {
+      "auxiliary": false,
+      "key": "bulge_cells",
+      "note": "Bulge area",
+      "ratio": null,
+      "raw": "5712",
+      "tex": "5712",
+      "word": "five thousand seven hundred twelve"
+    },
+    "bulge_radius": {
+      "auxiliary": false,
+      "key": "bulge_radius",
+      "note": "Planar radius (reference)",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "bulge_rows": {
+      "auxiliary": false,
+      "key": "bulge_rows",
+      "note": "Bulge height",
+      "ratio": null,
+      "raw": "72",
+      "tex": "72",
+      "word": "seventy-two"
+    },
+    "bulge_tiles": {
+      "auxiliary": false,
+      "key": "bulge_tiles",
+      "note": "Tiles in the explicit tiling",
+      "ratio": null,
+      "raw": "1904",
+      "tex": "1904",
+      "word": "one thousand nine hundred four"
+    },
+    "cell_checked": {
+      "auxiliary": false,
+      "key": "cell_checked",
+      "note": "Cell-checked witnesses",
+      "ratio": null,
+      "raw": "129",
+      "tex": "129",
+      "word": "one hundred twenty-nine"
+    },
+    "collar_edges": {
+      "auxiliary": false,
+      "key": "collar_edges",
+      "note": "Edges deleted by the 26-row rule",
+      "ratio": null,
+      "raw": "423",
+      "tex": "423",
+      "word": "four hundred twenty-three"
+    },
+    "collar_seams": {
+      "auxiliary": false,
+      "key": "collar_seams",
+      "note": "Seams hit by the 26-row rule",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "core_defs": {
+      "auxiliary": true,
+      "key": "core_defs",
+      "note": "Box 1 core definitions",
+      "ratio": null,
+      "raw": "120",
+      "tex": "120",
+      "word": "one hundred twenty"
+    },
+    "deep_n": {
+      "auxiliary": false,
+      "key": "deep_n",
+      "note": "Deep-seam bulges",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "deep_sat": {
+      "auxiliary": false,
+      "key": "deep_sat",
+      "note": "Deep-seam SAT",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "deep_seam_hi": {
+      "auxiliary": false,
+      "key": "deep_seam_hi",
+      "note": "Bulge deleted edges (max)",
+      "ratio": null,
+      "raw": "75",
+      "tex": "75",
+      "word": "seventy-five"
+    },
+    "deep_seam_lo": {
+      "auxiliary": false,
+      "key": "deep_seam_lo",
+      "note": "Bulge deleted edges (min)",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "delta_edges": {
+      "auxiliary": false,
+      "key": "delta_edges",
+      "note": "Edges deleted by the delta rule",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "delta_seams": {
+      "auxiliary": false,
+      "key": "delta_seams",
+      "note": "Seams hit by the delta rule",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "dual_bag": {
+      "auxiliary": false,
+      "key": "dual_bag",
+      "note": "Largest bag over the audited decompositions",
+      "ratio": null,
+      "raw": "326",
+      "tex": "326",
+      "word": "three hundred twenty-six"
+    },
+    "dual_rad": {
+      "auxiliary": false,
+      "key": "dual_rad",
+      "note": "Largest radius over the audited decompositions",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "h5_strand_c": {
+      "auxiliary": false,
+      "key": "h5_strand_c",
+      "note": "H5 stranded column",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "h5_strand_r": {
+      "auxiliary": false,
+      "key": "h5_strand_r",
+      "note": "H5 stranded row",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "h6_min_cover": {
+      "auxiliary": false,
+      "key": "h6_min_cover",
+      "note": "Least number of Ls through an H6 cell",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "hand_n": {
+      "auxiliary": false,
+      "key": "hand_n",
+      "note": "Hand benchmarks",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "hand_pos": {
+      "auxiliary": false,
+      "key": "hand_pos",
+      "note": "Tileable hand",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "in_cap": {
+      "auxiliary": false,
+      "key": "in_cap",
+      "note": "Reference runs within budget",
+      "ratio": null,
+      "raw": "238",
+      "tex": "238",
+      "word": "two hundred thirty-eight"
+    },
+    "json_bytes": {
+      "auxiliary": false,
+      "key": "json_bytes",
+      "note": "Canonical certificate bytes",
+      "ratio": null,
+      "raw": "346959",
+      "tex": "346{,}959",
+      "word": "three hundred forty-six thousand nine hundred fifty-nine"
+    },
+    "json_sha_head": {
+      "auxiliary": true,
+      "key": "json_sha_head",
+      "note": "SHA-256 prefix of the canonical JSON",
+      "ratio": null,
+      "raw": "3f542978",
+      "tex": "3f542978",
+      "word": null
+    },
+    "lean_closure": {
+      "auxiliary": false,
+      "key": "lean_closure",
+      "note": "Modules in Verify closure",
+      "ratio": null,
+      "raw": "55",
+      "tex": "55",
+      "word": "fifty-five"
+    },
+    "lean_files": {
+      "auxiliary": false,
+      "key": "lean_files",
+      "note": "Lean source files",
+      "ratio": null,
+      "raw": "62",
+      "tex": "62",
+      "word": "sixty-two"
+    },
+    "lean_libs": {
+      "auxiliary": false,
+      "key": "lean_libs",
+      "note": "Libraries in the closure",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "mask_both": {
+      "auxiliary": false,
+      "key": "mask_both",
+      "note": "Collar row shape mask",
+      "ratio": null,
+      "raw": "255",
+      "tex": "255",
+      "word": "two hundred fifty-five"
+    },
+    "mask_left": {
+      "auxiliary": false,
+      "key": "mask_left",
+      "note": "Collar row shape mask",
+      "ratio": null,
+      "raw": "254",
+      "tex": "254",
+      "word": "two hundred fifty-four"
+    },
+    "mask_max": {
+      "auxiliary": false,
+      "key": "mask_max",
+      "note": "Largest profile mask",
+      "ratio": null,
+      "raw": "255",
+      "tex": "255",
+      "word": "two hundred fifty-five"
+    },
+    "mask_none": {
+      "auxiliary": false,
+      "key": "mask_none",
+      "note": "Collar row shape mask",
+      "ratio": null,
+      "raw": "126",
+      "tex": "126",
+      "word": "one hundred twenty-six"
+    },
+    "mask_right": {
+      "auxiliary": false,
+      "key": "mask_right",
+      "note": "Collar row shape mask",
+      "ratio": null,
+      "raw": "127",
+      "tex": "127",
+      "word": "one hundred twenty-seven"
+    },
+    "max_area_5x5": {
+      "auxiliary": false,
+      "key": "max_area_5x5",
+      "note": "Largest area in 5 x 5",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "mm_3x4": {
+      "auxiliary": false,
+      "key": "mm_3x4",
+      "note": "Search vs sweep mismatches (3 x 4)",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "mm_5x5": {
+      "auxiliary": false,
+      "key": "mm_5x5",
+      "note": "Search vs sweep mismatches (5 x 5)",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "mutants": {
+      "auxiliary": false,
+      "key": "mutants",
+      "note": "Planted mutants caught",
+      "ratio": "10/10",
+      "raw": "10/10",
+      "tex": "10/10",
+      "word": null
+    },
+    "mutants_n": {
+      "auxiliary": false,
+      "key": "mutants_n",
+      "note": "Planted mutants",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "n_3x4": {
+      "auxiliary": false,
+      "key": "n_3x4",
+      "note": "Nonempty translation classes in the 3 x 4 box",
+      "ratio": null,
+      "raw": "352",
+      "tex": "352",
+      "word": "three hundred fifty-two"
+    },
+    "n_3x4_div3": {
+      "auxiliary": false,
+      "key": "n_3x4_div3",
+      "note": "3 x 4 regions with area divisible by 3",
+      "ratio": null,
+      "raw": "124",
+      "tex": "124",
+      "word": "one hundred twenty-four"
+    },
+    "n_3x4_tile": {
+      "auxiliary": false,
+      "key": "n_3x4_tile",
+      "note": "Tileable 3 x 4 regions",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "n_5x5": {
+      "auxiliary": false,
+      "key": "n_5x5",
+      "note": "Nonempty translation classes in the 5 x 5 box",
+      "ratio": null,
+      "raw": "29816",
+      "tex": "29{,}816",
+      "word": "twenty-nine thousand eight hundred sixteen"
+    },
+    "n_5x5_empty": {
+      "auxiliary": false,
+      "key": "n_5x5_empty",
+      "note": "5 x 5 translation classes including the empty region",
+      "ratio": null,
+      "raw": "29817",
+      "tex": "29{,}817",
+      "word": "twenty-nine thousand eight hundred seventeen"
+    },
+    "n_5x5_fixed": {
+      "auxiliary": false,
+      "key": "n_5x5_fixed",
+      "note": "Nonempty orthoconvex subsets of the fixed 5 x 5 box",
+      "ratio": null,
+      "raw": "47105",
+      "tex": "47{,}105",
+      "word": "forty-seven thousand one hundred five"
+    },
+    "n_5x5_fixed_empty": {
+      "auxiliary": false,
+      "key": "n_5x5_fixed_empty",
+      "note": "Orthoconvex subsets of the fixed 5 x 5 box with empty",
+      "ratio": null,
+      "raw": "47106",
+      "tex": "47{,}106",
+      "word": "forty-seven thousand one hundred six"
+    },
+    "n_5x5_fixed_tile": {
+      "auxiliary": false,
+      "key": "n_5x5_fixed_tile",
+      "note": "Tileable nonempty subsets of the fixed 5 x 5 box",
+      "ratio": null,
+      "raw": "8055",
+      "tex": "8055",
+      "word": "eight thousand fifty-five"
+    },
+    "n_5x5_ns": {
+      "auxiliary": false,
+      "key": "n_5x5_ns",
+      "note": "Non-skew 5 x 5 regions",
+      "ratio": null,
+      "raw": "23195",
+      "tex": "23{,}195",
+      "word": "twenty-three thousand one hundred ninety-five"
+    },
+    "n_5x5_ns_tile": {
+      "auxiliary": false,
+      "key": "n_5x5_ns_tile",
+      "note": "Non-skew tileable 5 x 5",
+      "ratio": null,
+      "raw": "3990",
+      "tex": "3990",
+      "word": "three thousand nine hundred ninety"
+    },
+    "n_5x5_tile": {
+      "auxiliary": false,
+      "key": "n_5x5_tile",
+      "note": "Tileable 5 x 5 regions",
+      "ratio": null,
+      "raw": "5118",
+      "tex": "5118",
+      "word": "five thousand one hundred eighteen"
+    },
+    "n_5x5_tile_empty": {
+      "auxiliary": false,
+      "key": "n_5x5_tile_empty",
+      "note": "Tileable 5 x 5 classes including the empty region",
+      "ratio": null,
+      "raw": "5119",
+      "tex": "5119",
+      "word": "five thousand one hundred nineteen"
+    },
+    "n_checks": {
+      "auxiliary": false,
+      "key": "n_checks",
+      "note": "Terminal checks",
+      "ratio": null,
+      "raw": "434654",
+      "tex": "434{,}654",
+      "word": "four hundred thirty-four thousand six hundred fifty-four"
+    },
+    "n_fwd": {
+      "auxiliary": false,
+      "key": "n_fwd",
+      "note": "Forward cap frontiers",
+      "ratio": null,
+      "raw": "80",
+      "tex": "80",
+      "word": "eighty"
+    },
+    "n_pairs": {
+      "auxiliary": false,
+      "key": "n_pairs",
+      "note": "Closed middle pairs",
+      "ratio": null,
+      "raw": "1718",
+      "tex": "1718",
+      "word": "one thousand seven hundred eighteen"
+    },
+    "n_profiles": {
+      "auxiliary": false,
+      "key": "n_profiles",
+      "note": "Profiles 2^width",
+      "ratio": null,
+      "raw": "256",
+      "tex": "256",
+      "word": "two hundred fifty-six"
+    },
+    "n_rev": {
+      "auxiliary": false,
+      "key": "n_rev",
+      "note": "Reverse cap frontiers",
+      "ratio": null,
+      "raw": "253",
+      "tex": "253",
+      "word": "two hundred fifty-three"
+    },
+    "n_tiles_t": {
+      "auxiliary": true,
+      "key": "n_tiles_t",
+      "note": "L placements in the strip",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "n_violations": {
+      "auxiliary": false,
+      "key": "n_violations",
+      "note": "Terminal violations",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "new_len0": {
+      "auxiliary": true,
+      "key": "new_len0",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "80",
+      "tex": "80",
+      "word": "eighty"
+    },
+    "new_len1": {
+      "auxiliary": true,
+      "key": "new_len1",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "105",
+      "tex": "105",
+      "word": "one hundred five"
+    },
+    "new_len10": {
+      "auxiliary": true,
+      "key": "new_len10",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "238",
+      "tex": "238",
+      "word": "two hundred thirty-eight"
+    },
+    "new_len11": {
+      "auxiliary": true,
+      "key": "new_len11",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "new_len2": {
+      "auxiliary": true,
+      "key": "new_len2",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "123",
+      "tex": "123",
+      "word": "one hundred twenty-three"
+    },
+    "new_len3": {
+      "auxiliary": true,
+      "key": "new_len3",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "215",
+      "tex": "215",
+      "word": "two hundred fifteen"
+    },
+    "new_len4": {
+      "auxiliary": true,
+      "key": "new_len4",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "163",
+      "tex": "163",
+      "word": "one hundred sixty-three"
+    },
+    "new_len5": {
+      "auxiliary": true,
+      "key": "new_len5",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "229",
+      "tex": "229",
+      "word": "two hundred twenty-nine"
+    },
+    "new_len6": {
+      "auxiliary": true,
+      "key": "new_len6",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "102",
+      "tex": "102",
+      "word": "one hundred two"
+    },
+    "new_len7": {
+      "auxiliary": true,
+      "key": "new_len7",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "214",
+      "tex": "214",
+      "word": "two hundred fourteen"
+    },
+    "new_len8": {
+      "auxiliary": true,
+      "key": "new_len8",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "116",
+      "tex": "116",
+      "word": "one hundred sixteen"
+    },
+    "new_len9": {
+      "auxiliary": true,
+      "key": "new_len9",
+      "note": "New pairs at middle length",
+      "ratio": null,
+      "raw": "133",
+      "tex": "133",
+      "word": "one hundred thirty-three"
+    },
+    "peak_len": {
+      "auxiliary": false,
+      "key": "peak_len",
+      "note": "Length of largest wave",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "peak_new": {
+      "auxiliary": false,
+      "key": "peak_new",
+      "note": "Largest wave",
+      "ratio": null,
+      "raw": "238",
+      "tex": "238",
+      "word": "two hundred thirty-eight"
+    },
+    "peak_states_5x5": {
+      "auxiliary": false,
+      "key": "peak_states_5x5",
+      "note": "Largest sweep state table over the 5 x 5 census",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "rand_audit": {
+      "auxiliary": false,
+      "key": "rand_audit",
+      "note": "Random instances with an audited decomposition",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "rand_n": {
+      "auxiliary": false,
+      "key": "rand_n",
+      "note": "Random non-skew regions",
+      "ratio": null,
+      "raw": "240",
+      "tex": "240",
+      "word": "two hundred forty"
+    },
+    "rand_sat": {
+      "auxiliary": false,
+      "key": "rand_sat",
+      "note": "Random SAT",
+      "ratio": null,
+      "raw": "149",
+      "tex": "149",
+      "word": "one hundred forty-nine"
+    },
+    "rand_seam_hi": {
+      "auxiliary": false,
+      "key": "rand_seam_hi",
+      "note": "Random deleted edges (max)",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "rand_seam_lo": {
+      "auxiliary": false,
+      "key": "rand_seam_lo",
+      "note": "Random deleted edges (min)",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "san_neg": {
+      "auxiliary": false,
+      "key": "san_neg",
+      "note": "Negative sanity tests",
+      "ratio": null,
+      "raw": "54",
+      "tex": "54",
+      "word": "fifty-four"
+    },
+    "san_pos": {
+      "auxiliary": false,
+      "key": "san_pos",
+      "note": "Positive sanity tests",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "san_tot": {
+      "auxiliary": false,
+      "key": "san_tot",
+      "note": "Sanity tests",
+      "ratio": null,
+      "raw": "120",
+      "tex": "120",
+      "word": "one hundred twenty"
+    },
+    "sat_len": {
+      "auxiliary": false,
+      "key": "sat_len",
+      "note": "Last length adding pairs",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "suite_n": {
+      "auxiliary": false,
+      "key": "suite_n",
+      "note": "Large dual-blind regions",
+      "ratio": null,
+      "raw": "280",
+      "tex": "280",
+      "word": "two hundred eighty"
+    },
+    "width": {
+      "auxiliary": false,
+      "key": "width",
+      "note": "input_param:collar width (columns)",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "zero_len": {
+      "auxiliary": false,
+      "key": "zero_len",
+      "note": "First length adding none",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    }
+  }
+}
