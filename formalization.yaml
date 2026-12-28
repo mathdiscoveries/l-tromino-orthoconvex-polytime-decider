@@ -80,6 +80,58 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Full text of arXiv:2312.06698v1 read. Background reference on domino tilings of Ferrers diagrams via chessboard colouring and bipartite matching (§§3.3, 4)."
+  - title: "Tromino Tilings with Pegs via Flow Networks"
+    authors:
+      - "Javier T. Akagi"
+      - "Eduardo A. Canale"
+      - "Marcos Villagra"
+    id: "https://doi.org/10.1016/j.procs.2021.11.056"
+    type: paper
+    location: "Procedia Computer Science 195 (2021), 459-467 (doi:10.1016/j.procs.2021.11.056); preprint https://arxiv.org/abs/2007.12651"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full text of the arXiv preprint arXiv:2007.12651v2 (9 pages, 13 Mar 2021) read on 2026-12-25; the published Procedia version was not compared with it. Every tromino carries a hole in its corner cell that must sit on one of n/3 pegs of the region; Theorem 1.1 gives a linear-time parsimonious reduction of this peg problem to maximum flow and Theorem 1.2 counts its tilings in linear time. The pegs fix the corner cells, so it does not treat the peg-free problem on orthogonally convex regions. Listed among the candidates of the search log; not used in any proof."
+  - title: "Undecidability of Tiling with a Tromino"
+    authors:
+      - "ULB CompGeom Group"
+      - "Zachary Abel"
+      - "Hugo Akitaya"
+      - "Lily Chung"
+      - "Erik D. Demaine"
+      - "Jenny Diomidova"
+      - "Della Hendrickson"
+      - "Stefan Langerman"
+      - "Jayson Lynch"
+    id: "arXiv:2509.07906"
+    type: paper
+    location: "https://arxiv.org/abs/2509.07906"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Planar Graph Orientation Frameworks, Applied to KPlumber and Polyomino Tiling"
+    authors:
+      - "MIT Hardness Group"
+      - "Zachary Abel"
+      - "Erik D. Demaine"
+      - "Jenny Diomidova"
+      - "Jeffery Li"
+      - "Zixiang Zhou"
+    id: "arXiv:2603.03488"
+    type: paper
+    location: "https://arxiv.org/abs/2603.03488"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Polynomials from tilings of rectangles"
+    authors:
+      - "John Ahlberg"
+      - "Per Alexandersson"
+    id: "https://arxiv.org/abs/2605.03473"
+    type: paper
+    location: "https://arxiv.org/abs/2605.03473"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Abstract read on 2026-12-25 from the arXiv record; full text not read. The paper studies tilings of rectangular boards by unit squares and a single tile shaped as a Ferrers diagram, with generating functions and real-rootedness results; the boards of its abstract are rectangles, not general orthogonally convex regions. Listed among the candidates of the search log as a neighbouring work; not used in any proof."
 
 related_formalizations: []
 
