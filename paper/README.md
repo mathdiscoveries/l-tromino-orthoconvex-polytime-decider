@@ -4,8 +4,8 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic exact computations for 'A polynomial-time decider and tiling constructor for L-tromino tilings of defect-free orthogonally convex regions'. | Sections 1, 2, 4, 7 | 34 s |
-| `paper/figures/make_figures.py` | Generate the 4 publication-grade 300-DPI figures for l-tromino-orthoconvex-polytime-decider at near-1:1 print scale. | Section 7 | 2 s |
+| `paper/compute.py` | Hermetic exact computations for 'A polynomial-time decider and tiling constructor for L-tromino tilings of defect-free orthogonally convex regions'. | Sections 1, 2, 4, 7 | 70 s |
+| `paper/figures/make_figures.py` | Generate the 4 publication-grade 300-DPI figures for l-tromino-orthoconvex-polytime-decider at near-1:1 print scale. | Section 7 | 14 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -26,7 +26,7 @@ A program below also reads records of how the paper was made. We do not publish 
 
 ## Files that the paper promises
 
-"The archived search log (searchlog.md, included in the companion verification archive)"
+"The archived search log (searchlog.md, included in the companion verification archive) targeted a neighbouring straight-Young-diagram claim."
 
 - `searchlog.md`: a copy; the use of our search accounts and the names of our working sessions are taken out; the record files that it names are not here; our short mark for a text that was not read is written out in words. SHA-256 of the original: `aa4c5c927314aa8d974daa7035e9359b1e02fc29bb63e0351740b1a322b40734`; of this copy: `24b1b0cc934c1d4cd755c330c1dd858f8a4f6da145c3869220fe12bf9148099e`.
 
