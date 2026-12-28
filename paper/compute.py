@@ -31,7 +31,7 @@ Blocks (each includes `Emitter.check` assertions):
      the largest bag size of the reference decomposition (the tree
      conditions of that decomposition are not tested here).
   5. Lean source counts, the kernel receipt's sanity tests, and the
-     archived dual-blind suite totals and planted-mutant receipt.
+     archived suite totals and planted-mutant receipt.
 """
 
 # Standard Library
@@ -182,7 +182,8 @@ def transpose_rows(rows):
 
 
 def direct_closure(width: int, cap: int):
-    """Forward/reverse cap frontiers, middle pairs and terminal checks."""
+    """Forward/reverse cap frontiers (each family pooled over all
+    singletons), nonempty middle pairs and terminal checks."""
     n_prof = 1 << width
     full = n_prof - 1
     edge_bits = (1, 1 << (width - 1))
@@ -582,7 +583,7 @@ def decomposition(cells, neighbours):
 
 
 # --------------------------------------------------------------------------
-# Block 5: archived Lean and dual-blind records.
+# Block 5: archived Lean and review records.
 # --------------------------------------------------------------------------
 def md_int(text: str) -> int:
     return int(text.replace(',', ''))
@@ -621,9 +622,9 @@ def main() -> None:
     e.emit('mask_max', n_prof - 1, note='Largest profile mask')
     for name, m in zip(('both', 'left', 'right', 'none'), shapes):
         e.emit(f'mask_{name}', m, note='Collar row shape mask')
-    e.emit('n_fwd', len(cl['fwd']), note='Forward cap frontiers')
-    e.emit('n_rev', len(cl['rev']), note='Reverse cap frontiers')
-    e.emit('n_pairs', len(cl['pairs']), note='Closed middle pairs')
+    e.emit('n_fwd', len(cl['fwd']), note='Nonempty forward cap frontiers, pooled over all u_0')
+    e.emit('n_rev', len(cl['rev']), note='Nonempty reverse cap frontiers, pooled over all v_f')
+    e.emit('n_pairs', len(cl['pairs']), note='Nonempty middle pairs of the closure')
     e.emit('n_checks', cl['checks'], note='Terminal checks')
     e.emit('n_violations', cl['violations'], note='Terminal violations')
     nbl = cl['new_by_len']
@@ -735,14 +736,14 @@ def main() -> None:
     e.emit('peak_states_5x5', peak_states,
            note='Largest sweep state table over the 5 x 5 census')
 
-    # Archived dual-blind 5 x 5 table must match row by row.
+    # The archived 5 x 5 table must match row by row.
     verdict = (DATA / 'census-tables-D2C.md').read_text(encoding='utf-8')
     rowpat = re.compile(r'^\| (\d+) \| ([\d,]+) \| ([\d,]+) \| ([\d,]+) '
                         r'\| ([\d,]+) \| (\d+) \|$', re.M)
     archived_rows = {int(m.group(1)): [md_int(m.group(i))
                                        for i in range(2, 6)]
                      for m in rowpat.finditer(verdict)}
-    e.check('dual_blind_5x5_table_matches', archived_rows == big_area,
+    e.check('archived_5x5_table_matches', archived_rows == big_area,
             'archived per-area 5 x 5 table equals recomputation')
 
     # Block 4 --------------------------------------------------------------
@@ -837,7 +838,7 @@ def main() -> None:
             and rnd[4] == rnd[0] and rnd[5] == rnd[6])
     e.check('deep_suite_consistent', dee[3] + dee[4] == dee[0]
             and dee[6] == dee[0] and dee[7] == dee[8])
-    e.emit('suite_n', rnd[0] + dee[0], note='Large dual-blind regions')
+    e.emit('suite_n', rnd[0] + dee[0], note='Large regions of the archived suites')
     e.emit('rand_n', rnd[0], note='Random non-skew regions')
     e.emit('deep_n', dee[0], note='Deep-seam bulges')
     e.emit('rand_sat', rnd[1], note='Random SAT')

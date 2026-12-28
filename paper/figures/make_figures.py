@@ -2,13 +2,14 @@
 """Generate the 4 publication-grade 300-DPI figures for
 l-tromino-orthoconvex-polytime-decider at near-1:1 print scale.
 
-Draft 2 redrew the page-1 hero (6.5 in x 1.62 in, about 4.0:1, every
-font >= 8.5 pt so it stays >= 8 pt at the 0.96 linewidth placement) and
-Figure 3(b), whose census counts are nonempty translation classes and whose
-gold series is the tileable non-skew classes.  Both read their numbers from
-the hermetic ``numbers.json`` written by ``compute.py`` instead of pasted
-lists.  The other two figures are unchanged from Draft 1; ``-o NAME``
-regenerates one figure alone.
+The page-1 hero is 6.5 in x 1.62 in (about 4.0:1, every font >= 8.5 pt so it
+stays >= 8 pt at the 0.96 linewidth placement).  Its panel (b) counts the
+nonempty middle pairs of ``compute.py``; its panel (c) counts the pairs that
+the Lean kernel checks (``cert_NM`` in ``Seam/Valid.lean``), which are these
+and the pair of empty sets.  The census counts of Figure 3(b) are nonempty
+translation classes and its gold series is the tileable non-skew classes.
+Counts recomputed by ``compute.py`` are read from its ``numbers.json``.
+``-o NAME`` regenerates one figure alone.
 """
 from __future__ import annotations
 
@@ -129,7 +130,7 @@ def make_hero():
     h = 1.75
     boxes = [
         (8.05, LIGHT_GOLD, GOLD,
-         rf"$\mathbf{{Seam}}$: {val('n_pairs'):,} pairs"),
+         rf"$\mathbf{{Seam}}$: {val('n_pairs') + 1:,} pairs (1 empty)"),
         (4.12, LIGHT_NAVY, NAVY, r"$\mathbf{Decide}$: frontier $\leq 1{,}964$"),
         (0.2, LIGHT_TEAL, TEAL, r"$\mathbf{Main}$: $t \leq 2^{3952}(n+1)^3$"),
     ]
@@ -158,7 +159,7 @@ def make_architecture():
     ax.set_ylim(0, 6.75)
     ax.axis("off")
 
-    ax.text(6.3, 6.48, "Pure-Kernel Lean 4 Architecture & Dual-Blind Verification (LTrominoOrthoconvexMain)",
+    ax.text(6.3, 6.48, "Pure-Kernel Lean 4 Architecture and Checks (LTrominoOrthoconvexMain)",
             ha="center", va="center", fontsize=9.0, fontweight="bold", color=NAVY)
 
     def draw_box(x, y, w, h, title, lines, fc, ec):
@@ -185,8 +186,8 @@ def make_architecture():
     draw_box(4.38, 2.32, 3.85, 1.55, "Sweep DP (Decide + Witness)",
              ["sweep_sound/complete + Witness.Basic", "decide_sound, decide_complete", "steps_le: <= 2^3948 (h + n + 1)^3"],
              LIGHT_NAVY, NAVY)
-    draw_box(8.60, 2.32, 3.85, 1.55, "Sanity.lean + Blind Audits",
-             [f"{val('san_tot')} Sanity tests ({val('san_pos')} pos, {val('san_neg')} neg)", "Cross-family fidelity audit (3/3)", "Dual-blind: 29,816 5x5 + 10 mutants"],
+    draw_box(8.60, 2.32, 3.85, 1.55, "Sanity.lean + Recorded Checks",
+             [f"{val('san_tot')} Sanity tests ({val('san_pos')} pos, {val('san_neg')} neg)", "Statement audit: 3/3 claims exact", f"5x5: {val('n_5x5'):,} classes, {val('mm_5x5')} mismatches"],
              "#F1F5F9", SLATE)
 
     # Row 3: Main headline

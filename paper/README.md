@@ -30,13 +30,13 @@ A program below also reads records of how the paper was made. We do not publish 
 
 - `searchlog.md`: a copy; the use of our search accounts and the names of our working sessions are taken out; the record files that it names are not here; our short mark for a text that was not read is written out in words. SHA-256 of the original: `aa4c5c927314aa8d974daa7035e9359b1e02fc29bb63e0351740b1a322b40734`; of this copy: `24b1b0cc934c1d4cd755c330c1dd858f8a4f6da145c3869220fe12bf9148099e`.
 
-These files belong to the edition 2026-12-28-v8 of the paper.
+These files belong to the edition 2026-12-28-v9 of the paper.
 
 ## Checksums
 
 `SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
 - `data/lean-receipt.json`: the record as the Lean package here holds it. SHA-256 of the original: `5413dc660c62f8f222464d4d71f017dcf9fec91d0caa3f92787a4e17905b2e60`; of this copy: `29a8ea3c44742f7869ada52cb17ab8e43b123d98834df2e99b131c355484ac73`.
-- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `747f0e4c7eae71feb364b888c27f94c211a3a6a43f511f9174c7fb1ebf0aa91e`; of this copy: `c2f67e778fe23bd85acfa8f05272156be5819bc96d17ad04dec56ad024c5177e`.
+- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `0076cf3bd47826dd27aac19fe2a1f8f8ada75d6e17158cb5203dfcaf98657f0b`; of this copy: `8f4259b697014635589875376c56bfe4d0a978a4bf671a03c76e456af894fdc6`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `5578a23615177f555320f150c94aa2c9e13c7e4a982bcbbb709a754b1b91abf1`; of this copy: `5ed4857b29129e76e61fdac0cadfffec920caf0bb12b533b98408cf656c1ee2f`.
 - `trust-boundary.json`: internal keys are left out and files are named as they lie in this folder; the checksums inside it are those of the originals. SHA-256 of the original: `9c11dc8c34ebce011bab302283f22021327f2373e1dc4b06d7c96ad826840260`; of this copy: `47d3f75036d576e43f06ba2843cd0896a17acd9b13081ddf909cec9cf3de68de`.

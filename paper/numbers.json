@@ -77,7 +77,7 @@
     },
     {
       "detail": "archived per-area 5 x 5 table equals recomputation",
-      "name": "dual_blind_5x5_table_matches",
+      "name": "archived_5x5_table_matches",
       "ok": true
     },
     {
@@ -1580,7 +1580,7 @@
     "n_fwd": {
       "auxiliary": false,
       "key": "n_fwd",
-      "note": "Forward cap frontiers",
+      "note": "Nonempty forward cap frontiers, pooled over all u_0",
       "ratio": null,
       "raw": "80",
       "tex": "80",
@@ -1589,7 +1589,7 @@
     "n_pairs": {
       "auxiliary": false,
       "key": "n_pairs",
-      "note": "Closed middle pairs",
+      "note": "Nonempty middle pairs of the closure",
       "ratio": null,
       "raw": "1718",
       "tex": "1718",
@@ -1607,7 +1607,7 @@
     "n_rev": {
       "auxiliary": false,
       "key": "n_rev",
-      "note": "Reverse cap frontiers",
+      "note": "Nonempty reverse cap frontiers, pooled over all v_f",
       "ratio": null,
       "raw": "253",
       "tex": "253",
@@ -1850,7 +1850,7 @@
     "suite_n": {
       "auxiliary": false,
       "key": "suite_n",
-      "note": "Large dual-blind regions",
+      "note": "Large regions of the archived suites",
       "ratio": null,
       "raw": "280",
       "tex": "280",
