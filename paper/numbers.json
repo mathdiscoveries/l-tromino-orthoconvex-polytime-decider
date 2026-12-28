@@ -1816,27 +1816,27 @@
       "key": "san_neg",
       "note": "Negative sanity tests",
       "ratio": null,
-      "raw": "54",
-      "tex": "54",
-      "word": "fifty-four"
+      "raw": "53",
+      "tex": "53",
+      "word": "fifty-three"
     },
     "san_pos": {
       "auxiliary": false,
       "key": "san_pos",
       "note": "Positive sanity tests",
       "ratio": null,
-      "raw": "66",
-      "tex": "66",
-      "word": "sixty-six"
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
     },
     "san_tot": {
       "auxiliary": false,
       "key": "san_tot",
       "note": "Sanity tests",
       "ratio": null,
-      "raw": "120",
-      "tex": "120",
-      "word": "one hundred twenty"
+      "raw": "117",
+      "tex": "117",
+      "word": "one hundred seventeen"
     },
     "sat_len": {
       "auxiliary": false,

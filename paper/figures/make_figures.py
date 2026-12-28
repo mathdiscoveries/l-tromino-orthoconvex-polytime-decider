@@ -40,8 +40,8 @@ plt.rcParams.update({
     "axes.linewidth": 0.85,
 })
 
-# Seam-closure counts recomputed by compute.py (and checked in the Lean
-# kernel by LTrominoOrthoconvexSeam); read from numbers.json, never pasted.
+# Counts recomputed by compute.py (the Lean kernel proves the seam lemma
+# from a certificate of its own); read from numbers.json, never pasted.
 VALS = json.loads((FIG_DIR.parent / "numbers.json").read_text())["values"]
 
 
@@ -169,13 +169,13 @@ def make_architecture():
 
     # Row 1: Seam, Surgery, Python Reference
     draw_box(0.15, 4.45, 3.85, 1.55, "Seam Closure (Seam)",
-             ["8-col 4+4 collar relations T_m, S_m", "80 fwd / 253 rev / 1,718 pairs", "seam: T(a)T(b)T(c) = T(a)S(b)T(c)"],
+             ["8-col 4+4 collar relations T_m, S_m", "Prefix levels, middle pairs, suffix diffs", "seam: T(a)T(b)T(c) = T(a)S(b)T(c)"],
              LIGHT_GOLD, GOLD)
     draw_box(4.38, 4.45, 3.85, 1.55, "Collar Surgery (Decide)",
              ["collar_surgery, surgery, surgery_G", "Deletes deep seams (26-row window)", "Exact tileability on allowed Ls"],
              LIGHT_NAVY, NAVY)
     draw_box(8.60, 4.45, 3.85, 1.55, "Python Reference (Companion)",
-             ["orthoconvex_decide.py (bag <= 690)", "orthoconvex_bands.py (346,959 B)", "5,712-cell bulge: 8 seam edges cut"],
+             ["Solver, not public (bag <= 690)", f"Seam certificate JSON ({val('json_bytes'):,} B)", "5,712-cell bulge: 8 seam edges cut"],
              LIGHT_CORAL, CORAL)
 
     # Row 2: Width, Sweep DP, Sanity+Audit
@@ -186,7 +186,7 @@ def make_architecture():
              ["sweep_sound/complete + Witness.Basic", "decide_sound, decide_complete", "steps_le: <= 2^3948 (h + n + 1)^3"],
              LIGHT_NAVY, NAVY)
     draw_box(8.60, 2.32, 3.85, 1.55, "Sanity.lean + Blind Audits",
-             ["120 Sanity tests (66 pos, 54 neg)", "Cross-family fidelity audit (3/3)", "Dual-blind: 29,816 5x5 + 10 mutants"],
+             [f"{val('san_tot')} Sanity tests ({val('san_pos')} pos, {val('san_neg')} neg)", "Cross-family fidelity audit (3/3)", "Dual-blind: 29,816 5x5 + 10 mutants"],
              "#F1F5F9", SLATE)
 
     # Row 3: Main headline
