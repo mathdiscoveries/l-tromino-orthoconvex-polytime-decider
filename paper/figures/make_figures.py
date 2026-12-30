@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the 4 publication-grade 300-DPI figures for
-l-tromino-orthoconvex-polytime-decider at near-1:1 print scale.
+l-tromino-orthoconvex-polytime-decider. The hero is printed near its design
+size. Figures 1–3 are reduced.
 
 The page-1 hero is 6.5 in x 1.62 in (about 4.0:1, every font >= 8.5 pt so it
 stays >= 8 pt at the 0.96 linewidth placement).  Its panel (b) counts the
@@ -8,7 +9,9 @@ nonempty middle pairs of ``compute.py``; its panel (c) counts the pairs that
 the Lean kernel checks (``cert_NM`` in ``Seam/Valid.lean``), which are these
 and the pair of empty sets.  The census counts of Figure 3(b) are nonempty
 translation classes and its gold series is the tileable non-skew classes.
-Counts recomputed by ``compute.py`` are read from its ``numbers.json``.
+The closure and census series and selected architecture counts come from
+``numbers.json``. Some labels, including the bulge size and cut count, are
+literal.
 ``-o NAME`` regenerates one figure alone.
 """
 from __future__ import annotations
@@ -41,8 +44,9 @@ plt.rcParams.update({
     "axes.linewidth": 0.85,
 })
 
-# Counts recomputed by compute.py (the Lean kernel proves the seam lemma
-# from a certificate of its own); read from numbers.json, never pasted.
+# The closure and census series and selected architecture counts come from
+# numbers.json (the Lean kernel proves the seam lemma from a certificate of
+# its own); some labels, including the bulge size and cut count, are literal.
 VALS = json.loads((FIG_DIR.parent / "numbers.json").read_text())["values"]
 
 
@@ -153,7 +157,7 @@ def make_hero():
 
 
 def make_architecture():
-    """Near-1:1 print-scale architecture diagram (8.2 in wide, zero text overflow)."""
+    """Architecture diagram (Figure 1, reduced in print; zero text overflow)."""
     fig, ax = plt.subplots(figsize=(8.4, 3.95), dpi=300)
     ax.set_xlim(0, 12.6)
     ax.set_ylim(0, 6.75)
@@ -214,7 +218,7 @@ def make_architecture():
 
 
 def make_collar_and_examples():
-    """Near-1:1 print-scale collar diagram & hand examples."""
+    """Collar diagram & hand examples (Figure 2, reduced in print)."""
     fig = plt.figure(figsize=(8.2, 3.35), dpi=300)
     gs = fig.add_gridspec(1, 2, width_ratios=[1.05, 1.32], wspace=0.14,
                           left=0.02, right=0.985, top=0.90, bottom=0.04)
@@ -311,7 +315,7 @@ def make_collar_and_examples():
 
 
 def make_closure_and_5x5():
-    """Near-1:1 print-scale closure saturation + exhaustive 5x5 distribution (no label collisions)."""
+    """Closure saturation + exhaustive 5x5 distribution (Figure 3, reduced in print; no label collisions)."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.2, 3.0), dpi=300)
     fig.subplots_adjust(left=0.075, right=0.98, top=0.87, bottom=0.19, wspace=0.44)
 

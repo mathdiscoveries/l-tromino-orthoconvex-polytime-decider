@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "A polynomial-time decider and tiling constructor for L-tromino tilings of defect-free orthogonally convex regions",
+  "paper_title": "Polynomial-time decider and tiling constructor for L-tromino tilings of orthogonally convex regions",
   "human_referee_status": "pending",
   "lean": {
     "enabled": true,
@@ -3187,7 +3187,7 @@
       "assumptions_plain": "Universal statement over duplicate-free cell lists L with Orthoconvex L.toFinset; no external premises.",
       "carrier_status": "n/a",
       "carrier_witness_decl": "",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "LTrominoOrthoconvexMain.Sanity.orthoconvex_polytime_decider_nonvacuous"
     }
   ],
